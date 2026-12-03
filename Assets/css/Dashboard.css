@@ -1,0 +1,85 @@
+.content {
+    flex: 1;
+    width: 100%;
+    padding: 35px 5%;
+}
+
+.dashboard-hero {
+    min-height: 480px;
+    width: 100%;
+    padding: 65px;
+    border-radius: 18px;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(16, 28, 24, 0.95),
+            rgba(16, 28, 24, 0.55),
+            rgba(16, 28, 24, 0.15)
+        ),
+        url("../Images/BackgroundCampora.Png");
+
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.dashboard-hero-content {
+    max-width: 600px;
+    color: #E9E4D8;
+}
+
+.dashboard-hero-content h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    color: #D5BC8D;
+}
+
+.dashboard-hero-content p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #E9E4D8;
+    margin-bottom: 25px;
+}
+
+.dashboard-button {
+    display: inline-block;
+    padding: 13px 25px;
+    background-color: #D5BC8D;
+    color: #101C18;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.dashboard-button:hover {
+    background-color: #E9E4D8;
+    transform: translateY(-3px);
+}
+
+/* BAGIAN SAMBUTAN */
+
+.dashboard-welcome {
+    margin-top: 35px;
+    padding: 30px;
+    background-color: #F7F4EC;
+    border-left: 5px solid #183D2B;
+    border-radius: 10px;
+}
+
+.dashboard-welcome h2 {
+    color: #183D2B;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.dashboard-welcome p {
+    color: #555B52;
+    font-size: 14px;
+    line-height: 1.8;
+}
