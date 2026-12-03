@@ -1,4 +1,3 @@
-
 <?php
 require_once 'Koneksi.php';
 
@@ -20,6 +19,7 @@ $page = isset($_GET['page']) ? strtolower($_GET['page']) : 'dashboard';
     <link rel="stylesheet" href="Assets/css/POS.css">
     <link rel="stylesheet" href="Assets/css/Penjualan.css">
     <link rel="stylesheet" href="Assets/css/Pembelian.css">
+    <link rel="stylesheet" href="Assets/css/Persediaan.css">
     <link rel="stylesheet" href="Assets/css/Jurnal.css">
     <link rel="stylesheet" href="Assets/css/Laporan.css">
     <link rel="stylesheet" href="Assets/css/footer.css">
@@ -198,6 +198,10 @@ $page = isset($_GET['page']) ? strtolower($_GET['page']) : 'dashboard';
         } elseif ($page == 'penjualan') {
 
             include 'Pages/Penjualan.php';
+
+        } elseif ($page == 'persediaan') {
+
+            include 'Pages/Persediaan.php';
 
         } elseif ($page == 'jurnal') {
 

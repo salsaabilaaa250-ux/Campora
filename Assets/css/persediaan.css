@@ -1,0 +1,269 @@
+.persediaan-page {
+    padding: 30px;
+    color: #252824;
+}
+
+.persediaan-heading {
+    margin-bottom: 28px;
+}
+
+.persediaan-label {
+    color: #A17B43;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.persediaan-heading h2 {
+    font-size: 28px;
+    color: #183D2B;
+    margin: 8px 0;
+}
+
+.persediaan-heading p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* =========================
+   RINGKASAN
+========================= */
+
+.persediaan-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.persediaan-card {
+    background: #fff;
+    border: 1px solid #e5e1d8;
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.persediaan-card-icon {
+    width: 48px;
+    height: 48px;
+    background: #E9E4D8;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+.persediaan-card span {
+    font-size: 13px;
+    color: #777;
+}
+
+.persediaan-card h3 {
+    font-size: 25px;
+    color: #183D2B;
+    margin: 5px 0;
+}
+
+.persediaan-card small {
+    font-size: 11px;
+    color: #999;
+}
+
+.persediaan-container {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e5e1d8;
+    overflow: hidden;
+}
+
+.persediaan-table-heading {
+    padding: 23px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.persediaan-table-heading h3 {
+    color: #183D2B;
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.persediaan-table-heading p {
+    color: #888;
+    font-size: 12px;
+}
+
+.persediaan-search {
+    display: flex;
+    gap: 8px;
+}
+
+.persediaan-search input {
+    padding: 10px 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+    font-size: 12px;
+    min-width: 210px;
+}
+
+.persediaan-search input:focus {
+    border-color: #183D2B;
+}
+
+.persediaan-search button {
+    padding: 10px 17px;
+    background: #183D2B;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.persediaan-search button:hover {
+    background: #A17B43;
+}
+
+.persediaan-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.persediaan-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.persediaan-table th {
+    background: #F3F1EA;
+    color: #526052;
+    padding: 15px 13px;
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.persediaan-table td {
+    padding: 14px 13px;
+    border-bottom: 1px solid #eee;
+    font-size: 12px;
+    color: #555;
+}
+
+.persediaan-table tbody tr:hover {
+    background: #FAF9F5;
+}
+
+.barang-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 180px;
+}
+
+.barang-info img,
+.barang-no-image {
+    width: 42px;
+    height: 42px;
+    border-radius: 7px;
+    object-fit: cover;
+    background: #E9E4D8;
+}
+
+.barang-no-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.barang-info strong {
+    color: #26382D;
+    font-size: 12px;
+}
+
+/* =========================
+   STATUS STOK
+========================= */
+
+.stok-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.stok-tersedia {
+    background: #E4F1E7;
+    color: #347447;
+}
+
+.stok-menipis {
+    background: #F9E8D9;
+    color: #B66A2C;
+}
+
+.persediaan-empty {
+    text-align: center;
+    padding: 35px !important;
+    color: #999 !important;
+}
+
+.persediaan-table-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 22px;
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    border-top: 1px solid #eee;
+}
+
+@media (max-width: 768px) {
+    .persediaan-page {
+        padding: 18px;
+    }
+
+    .persediaan-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .persediaan-table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .persediaan-search {
+        width: 100%;
+    }
+
+    .persediaan-search input {
+        min-width: 0;
+        flex: 1;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .persediaan-heading h2 {
+        font-size: 23px;
+    }
+
+    .persediaan-table-footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
