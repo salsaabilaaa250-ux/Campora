@@ -1,5 +1,5 @@
 .persediaan-page {
-    padding: 30px;
+    padding: 10px 30px 30px 30px;
     color: #252824;
 }
 
@@ -24,10 +24,6 @@
     color: #777;
     font-size: 14px;
 }
-
-/* =========================
-   RINGKASAN
-========================= */
 
 .persediaan-summary {
     display: grid;

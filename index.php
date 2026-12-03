@@ -1,3 +1,4 @@
+
 <?php
 require_once 'Koneksi.php';
 
@@ -10,7 +11,7 @@ $page = isset($_GET['page']) ? strtolower($_GET['page']) : 'dashboard';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CAMPORA | Outdoor Equipment</title>
-    
+
     <link rel="stylesheet" href="Assets/css/Dasar.css">
     <link rel="stylesheet" href="Assets/css/Header.css">
     <link rel="stylesheet" href="Assets/css/Dashboard.css">
@@ -96,11 +97,6 @@ $page = isset($_GET['page']) ? strtolower($_GET['page']) : 'dashboard';
             <a href="index.php?page=jurnal"
                class="<?= $page == 'jurnal' ? 'active' : '' ?>">
                 Jurnal
-            </a>
-
-            <a href="index.php?page=bukubesar"
-               class="<?= $page == 'bukubesar' ? 'active' : '' ?>">
-                Buku Besar
             </a>
 
             <a href="index.php?page=laporan"
@@ -206,6 +202,10 @@ $page = isset($_GET['page']) ? strtolower($_GET['page']) : 'dashboard';
         } elseif ($page == 'jurnal') {
 
             include 'Pages/Jurnal.php';
+
+        } elseif ($page == 'laporan') {
+
+            include 'Pages/Laporan.php';
 
         } else {
 

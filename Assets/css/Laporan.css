@@ -1,20 +1,39 @@
+
+/* =========================
+   HALAMAN LAPORAN
+========================= */
+
 .laporan-page {
-    width: 100%;
+    padding: 30px;
+    color: #252824;
+    min-height: 500px;
 }
 
 .laporan-heading {
-    margin-bottom: 25px;
+    margin-bottom: 30px;
 }
 
-.laporan-heading h2 {
-    color: #183D2B;
+.laporan-label {
+    color: #A17B43;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.laporan-heading h2,
+.laporan-detail-heading h2 {
     font-size: 28px;
+    color: #183D2B;
+    margin: 8px 0;
 }
 
-.laporan-heading p {
+.laporan-heading p,
+.laporan-detail-heading p {
     color: #777;
-    margin-top: 8px;
+    font-size: 14px;
 }
+
+/* KARTU LAPORAN */
 
 .laporan-grid {
     display: grid;
@@ -23,39 +42,104 @@
 }
 
 .laporan-card {
-    background: #F7F4EC;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
     padding: 25px;
+    background: #fff;
+    border: 1px solid #e5e1d8;
     border-radius: 12px;
-    border-left: 5px solid #183D2B;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    text-decoration: none;
+    color: inherit;
+    transition: 0.25s ease;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
 }
 
-.laporan-card h3 {
+.laporan-card:hover {
+    transform: translateY(-4px);
+    border-color: #A17B43;
+    box-shadow: 0 7px 20px rgba(0,0,0,0.08);
+}
+
+.laporan-icon {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    background: #E9E4D8;
+    border-radius: 11px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+}
+
+.laporan-card-content h3 {
+    color: #183D2B;
+    font-size: 17px;
+    margin: 2px 0 8px;
+}
+
+.laporan-card-content p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #888;
+    margin-bottom: 15px;
+}
+
+.laporan-link {
+    color: #A17B43;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* DETAIL LAPORAN */
+
+.laporan-detail-heading {
+    margin-bottom: 25px;
+}
+
+.laporan-back {
+    display: inline-block;
+    color: #A17B43;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.laporan-back:hover {
+    color: #183D2B;
+}
+
+.laporan-detail-container {
+    background: #fff;
+    padding: 25px;
+    border: 1px solid #e5e1d8;
+    border-radius: 12px;
+    min-height: 250px;
+}
+
+.laporan-detail-container h3 {
     color: #183D2B;
     margin-bottom: 12px;
 }
 
-.laporan-card p {
-    color: #777;
+.laporan-detail-container p {
+    color: #888;
     font-size: 13px;
-    line-height: 1.7;
 }
 
-.laporan-table {
-    width: 100%;
-    margin-top: 20px;
-    background: #F7F4EC;
-}
+@media (max-width: 768px) {
+    .laporan-page {
+        padding: 18px;
+    }
 
-.laporan-table th {
-    background: #183D2B;
-    color: #E9E4D8;
-    padding: 14px;
-    text-align: left;
-}
+    .laporan-grid {
+        grid-template-columns: 1fr;
+    }
 
-.laporan-table td {
-    padding: 12px;
-    border-bottom: 1px solid #DEDACF;
-    font-size: 13px;
+    .laporan-heading h2,
+    .laporan-detail-heading h2 {
+        font-size: 23px;
+    }
 }
