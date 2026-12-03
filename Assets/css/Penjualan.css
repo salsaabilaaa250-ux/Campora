@@ -1,0 +1,64 @@
+.penjualan-page {
+    width: 100%;
+    padding: 5px;
+    color: #252824;
+}
+
+.penjualan-page h2 {
+    font-size: 26px;
+    color: #183D2B;
+    margin-bottom: 25px;
+}
+
+.penjualan-card {
+    width: 100%;
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #E2E2E2;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.penjualan-card h3 {
+    font-size: 18px;
+    color: #183D2B;
+    margin-bottom: 20px;
+}
+
+.penjualan-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.penjualan-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 14px;
+}
+
+.penjualan-table th,
+.penjualan-table td {
+    border: 1px solid #ddd;
+    padding: 13px;
+}
+
+.penjualan-table th {
+    background-color: #183D2B;
+    color: white;
+    font-weight: bold;
+}
+
+.penjualan-table td {
+    background-color: white;
+}
+
+.penjualan-table .empty-data {
+    color: #777;
+    padding: 25px;
+    text-align: center;
+}
+
+.penjualan-table tbody tr:hover {
+    background-color: #F7F7F4;
+}

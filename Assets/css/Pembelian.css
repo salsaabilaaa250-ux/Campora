@@ -1,0 +1,136 @@
+.pembelian-page {
+    padding: 25px;
+}
+
+.pembelian-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.pembelian-heading h2 {
+    color: #183D2B;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.pembelian-heading p {
+    color: #777777;
+    font-size: 14px;
+}
+
+/* TOMBOL TAMBAH PEMBELIAN */
+.btn-tambah-pembelian {
+    display: inline-block;
+    background: #183D2B;
+    color: #FFFFFF;
+    padding: 12px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.btn-tambah-pembelian:hover {
+    background: #654832;
+}
+
+/* KARTU PEMBELIAN */
+.pembelian-card {
+    background: #FFFFFF;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+/* HEADER KARTU */
+.pembelian-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 15px;
+}
+
+.pembelian-card-header h3 {
+    color: #183D2B;
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.pembelian-card-header p {
+    color: #777777;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* LABEL PEMASOK */
+.supplier-label {
+    background: #E9E4D8;
+    color: #183D2B;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* STATUS PEMBELIAN */
+.status-pembelian {
+    display: inline-block;
+    background: #E9E4D8;
+    color: #183D2B;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* WRAPPER TABEL */
+.pembelian-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
+/* TABEL PEMBELIAN */
+.pembelian-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 13px;
+}
+
+.pembelian-table th,
+.pembelian-table td {
+    padding: 14px 12px;
+    border: 1px solid #D8D8D0;
+}
+
+.pembelian-table th {
+    background: #183D2B;
+    color: #FFFFFF;
+    font-weight: bold;
+}
+
+.pembelian-table td {
+    background: #FFFFFF;
+    color: #333333;
+}
+
+.pembelian-table tbody tr:hover td {
+    background: #F5F3EC;
+}
+
+.pembelian-table td[colspan="6"] {
+    color: #888888;
+    padding: 25px;
+    font-style: italic;
+}

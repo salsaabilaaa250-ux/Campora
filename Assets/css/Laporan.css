@@ -1,0 +1,61 @@
+.laporan-page {
+    width: 100%;
+}
+
+.laporan-heading {
+    margin-bottom: 25px;
+}
+
+.laporan-heading h2 {
+    color: #183D2B;
+    font-size: 28px;
+}
+
+.laporan-heading p {
+    color: #777;
+    margin-top: 8px;
+}
+
+.laporan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.laporan-card {
+    background: #F7F4EC;
+    padding: 25px;
+    border-radius: 12px;
+    border-left: 5px solid #183D2B;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.laporan-card h3 {
+    color: #183D2B;
+    margin-bottom: 12px;
+}
+
+.laporan-card p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.laporan-table {
+    width: 100%;
+    margin-top: 20px;
+    background: #F7F4EC;
+}
+
+.laporan-table th {
+    background: #183D2B;
+    color: #E9E4D8;
+    padding: 14px;
+    text-align: left;
+}
+
+.laporan-table td {
+    padding: 12px;
+    border-bottom: 1px solid #DEDACF;
+    font-size: 13px;
+}

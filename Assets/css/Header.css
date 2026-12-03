@@ -1,81 +1,148 @@
 .campora-wrapper {
+    width: 100%;
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+    background: #E9E4D8;
 }
+
+.top-header {
+    width: 100%;
+    min-height: 36px;
+    padding: 8px 5%;
+    background: #101C18;
+    color: #CFC5AF;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+}
+
+.top-header-right {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.top-divider {
+    color: #85765B;
+}
+
+/* HEADER UTAMA */
 
 .main-header {
     width: 100%;
-    min-height: 90px;
+    min-height: 88px;
     padding: 15px 5%;
-    background-color: #101C18;
+    background: #1B3027;
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
     gap: 25px;
-    border-bottom: 1px solid rgba(213, 188, 141, 0.25);
+    border-bottom: 1px solid rgba(222, 207, 174, 0.2);
 }
 
 .brand {
     display: flex;
     align-items: center;
     gap: 12px;
-    color: #E9E4D8;
+    text-decoration: none;
     flex-shrink: 0;
 }
 
 .brand img {
-    width: 55px;
-    height: 55px;
+    width: 48px;
+    height: 48px;
     object-fit: contain;
 }
 
-.brand h1 {
+.brand-text h1 {
+    color: #F3EBDD;
     font-size: 25px;
     letter-spacing: 3px;
-    color: #D5BC8D;
 }
 
-.brand p {
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    color: #CFC5AF;
-    margin-top: 5px;
+.brand-text p {
+    color: #C7B58E;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 4px;
 }
 
 .main-navigation {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 22px;
+    gap: 19px;
     flex-wrap: wrap;
 }
 
 .main-navigation a {
-    color: #E9E4D8;
+    color: #E8E2D5;
+    text-decoration: none;
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 600;
     transition: 0.3s;
+    padding: 10px 0;
+    position: relative;
 }
 
-.main-navigation a:hover {
-    color: #D5BC8D;
+.main-navigation a:hover,
+.main-navigation a.active {
+    color: #D1B98F;
+}
+
+.main-navigation a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: 100%;
+    height: 2px;
+    background: #C5A878;
 }
 
 .header-actions a {
-    width: 38px;
-    height: 38px;
-    border: 1px solid #D5BC8D;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #D5BC8D;
-    font-size: 20px;
-    transition: 0.3s;
+    color: #F3EBDD;
+    font-size: 28px;
+    text-decoration: none;
 }
 
-.header-actions a:hover {
-    background-color: #D5BC8D;
-    color: #101C18;
+@media (max-width: 1000px) {
+
+    .main-header {
+        flex-wrap: wrap;
+    }
+
+    .main-navigation {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 17px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .top-header {
+        flex-direction: column;
+        gap: 7px;
+        text-align: center;
+    }
+
+    .top-header-right {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .main-header {
+        padding: 18px 5%;
+    }
+
+    .main-navigation {
+        gap: 12px;
+    }
+
+    .main-navigation a {
+        font-size: 11px;
+    }
 }

@@ -11,7 +11,20 @@ $page = isset($_GET['page']) ? strtolower($_GET['page']) : 'dashboard';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CAMPORA | Outdoor Equipment</title>
-    <link rel="stylesheet" href="Assets/css/style.css">
+    
+    <link rel="stylesheet" href="Assets/css/Dasar.css">
+    <link rel="stylesheet" href="Assets/css/Header.css">
+    <link rel="stylesheet" href="Assets/css/Dashboard.css">
+    <link rel="stylesheet" href="Assets/css/Profil.css">
+    <link rel="stylesheet" href="Assets/css/Akun.css">
+    <link rel="stylesheet" href="Assets/css/POS.css">
+    <link rel="stylesheet" href="Assets/css/Penjualan.css">
+    <link rel="stylesheet" href="Assets/css/Pembelian.css">
+    <link rel="stylesheet" href="Assets/css/Jurnal.css">
+    <link rel="stylesheet" href="Assets/css/Laporan.css">
+    <link rel="stylesheet" href="Assets/css/footer.css">
+    <link rel="stylesheet" href="Assets/css/responsive.css">
+
 </head>
 
 <body>

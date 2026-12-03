@@ -1,0 +1,46 @@
+.campora-footer {
+    width: 100%;
+    background: #101C18;
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #CFC5AF;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.campora-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.content {
+    flex: 1;
+    width: 100%;
+}
+
+.campora-footer {
+    width: 100%;
+    min-height: 100px;
+    margin-top: auto;
+    background: #101C18;
+    padding: 30px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #CFC5AF;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    border-top: 1px solid rgba(213, 188, 141, 0.25);
+}
+
+@media (max-width: 600px) {
+    .campora-footer {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 12px;
+    }
+}

@@ -1,0 +1,69 @@
+.jurnal-page {
+    width: 100%;
+    padding: 5px;
+    color: #252824;
+}
+
+.jurnal-page h2 {
+    font-size: 26px;
+    color: #183D2B;
+    margin-bottom: 25px;
+}
+
+.jurnal-card {
+    width: 100%;
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #E2E2E2;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.jurnal-card h3 {
+    font-size: 18px;
+    color: #183D2B;
+    margin-bottom: 20px;
+}
+
+.jurnal-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.jurnal-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 14px;
+}
+
+.jurnal-table th,
+.jurnal-table td {
+    border: 1px solid #ddd;
+    padding: 13px;
+}
+
+.jurnal-table th {
+    background-color: #183D2B;
+    color: white;
+    font-weight: bold;
+}
+
+.jurnal-table td {
+    background-color: white;
+}
+
+.jurnal-table .empty-data {
+    color: #777;
+    padding: 25px;
+    text-align: center;
+}
+
+.jurnal-table tbody tr:hover {
+    background-color: #F7F7F4;
+}
+
+.jurnal-table tfoot th {
+    background-color: #654832;
+    color: white;
+}

@@ -1,85 +1,149 @@
 .content {
-    flex: 1;
     width: 100%;
-    padding: 35px 5%;
+    min-width: 0;
+    min-height: 65vh;
 }
 
 .dashboard-hero {
-    min-height: 480px;
+    min-height: 490px;
     width: 100%;
-    padding: 65px;
-    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 65px 8%;
     background:
         linear-gradient(
             90deg,
-            rgba(16, 28, 24, 0.95),
-            rgba(16, 28, 24, 0.55),
-            rgba(16, 28, 24, 0.15)
+            rgba(9, 23, 17, 0.94),
+            rgba(12, 28, 20, 0.55),
+            rgba(12, 28, 20, 0.1)
         ),
         url("../Images/BackgroundCampora.Png");
 
     background-size: cover;
     background-position: center;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
 }
 
-.dashboard-hero-content {
-    max-width: 600px;
-    color: #E9E4D8;
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(10, 20, 15, 0.45),
+        transparent 45%
+    );
 }
 
-.dashboard-hero-content h1 {
-    font-size: 48px;
-    line-height: 1.2;
-    letter-spacing: 2px;
-    margin-bottom: 20px;
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.hero-label {
     color: #D5BC8D;
-}
-
-.dashboard-hero-content p {
-    font-size: 16px;
-    line-height: 1.8;
-    color: #E9E4D8;
-    margin-bottom: 25px;
-}
-
-.dashboard-button {
-    display: inline-block;
-    padding: 13px 25px;
-    background-color: #D5BC8D;
-    color: #101C18;
-    border-radius: 5px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.hero-content h2 {
+    color: #F5F0E5;
+    font-size: clamp(30px, 5vw, 54px);
+    line-height: 1.2;
     letter-spacing: 1px;
+    margin: 22px 0;
+}
+
+.hero-content h2 span {
+    color: #D1B98F;
+}
+
+.hero-content p {
+    color: #E0DED4;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.hero-button {
+    display: inline-block;
+    padding: 14px 25px;
+    background: #C3A477;
+    color: #17251F;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
     transition: 0.3s;
 }
 
-.dashboard-button:hover {
-    background-color: #E9E4D8;
+.hero-button:hover {
+    background: #E0C69A;
     transform: translateY(-3px);
 }
 
-/* BAGIAN SAMBUTAN */
+.hero-bottom {
+    position: absolute;
+    bottom: 22px;
+    left: 8%;
+    right: 8%;
+    display: flex;
+    justify-content: space-between;
+    color: #D5CDBB;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
 
 .dashboard-welcome {
-    margin-top: 35px;
-    padding: 30px;
-    background-color: #F7F4EC;
-    border-left: 5px solid #183D2B;
-    border-radius: 10px;
+    padding: 55px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    background: #E9E4D8;
+}
+
+.section-label {
+    color: #987B50;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
 }
 
 .dashboard-welcome h2 {
     color: #183D2B;
-    font-size: 24px;
-    margin-bottom: 12px;
+    font-size: 27px;
+    margin: 12px 0;
 }
 
 .dashboard-welcome p {
-    color: #555B52;
+    color: #66665D;
     font-size: 14px;
     line-height: 1.8;
+    max-width: 600px;
+}
+
+.welcome-decoration {
+    text-align: center;
+    color: #183D2B;
+}
+
+.welcome-decoration span {
+    font-size: 48px;
+    font-weight: bold;
+    opacity: 0.25;
+}
+
+.welcome-decoration p {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* HALAMAN KOSONG */
+
+.empty-page {
+    padding: 60px 8%;
+    color: #183D2B;
 }

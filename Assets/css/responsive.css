@@ -1,0 +1,161 @@
+@media screen and (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .sidebar nav a {
+        margin-bottom: 0;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .penjualan-card {
+        padding: 15px;
+    }
+
+    .penjualan-table {
+        min-width: 650px;
+    }
+
+    .pos-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .pos-topbar {
+        flex-direction: column;
+    }
+
+    .pos-tools {
+        flex-direction: column;
+    }
+
+    .pos-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pos-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .profil-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .akun-topbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .akun-contact {
+        align-items: flex-start;
+    }
+
+    .akun-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pembelian-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pembelian-page {
+        padding: 15px;
+    }
+
+    .pembelian-card {
+        padding: 18px;
+    }
+
+    .pembelian-card-header {
+        align-items: flex-start;
+    }
+
+    .pembelian-heading h2 {
+        font-size: 23px;
+    }
+}
+
+/* =========================
+   RESPONSIVE PROFIL
+========================= */
+@media (max-width: 500px) {
+    .profil-page {
+        padding: 15px;
+    }
+
+    .profil-banner {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        display: block;
+        border-radius: 10px;
+        margin-bottom: 18px;
+    }
+}
+
+/* =========================
+   RESPONSIVE POS
+========================= */
+@media (max-width: 1100px) {
+    .pos-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .pos-product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .pos-product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================
+   RESPONSIVE AKUN
+========================= */
+@media (max-width: 700px) {
+    .akun-page {
+        padding: 20px;
+    }
+
+    .akun-card {
+        padding: 20px;
+    }
+}
+
+/* RESPONSIVE DASHBOARD */
+
+@media (max-width: 600px) {
+    .dashboard-hero {
+        min-height: 430px;
+        padding: 45px 7%;
+    }
+
+    .dashboard-welcome {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 40px 7%;
+    }
+
+    .welcome-decoration {
+        display: none;
+    }
+}
