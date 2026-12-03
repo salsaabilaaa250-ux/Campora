@@ -44,7 +44,6 @@ body {
     margin-bottom: 35px;
 }
 
-/* MENU NAVIGASI */
 .sidebar nav a {
     display: block;
     color: #E9E4D8;
@@ -60,6 +59,37 @@ body {
 .sidebar nav a.active {
     background-color: #654832;
     color: white;
+}
+
+/* =========================
+   IDENTITAS SIDEBAR CAMPORA
+========================= */
+.sidebar-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+    margin-bottom: 30px;
+}
+
+.sidebar-brand img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    margin-bottom: 5px;
+}
+
+.sidebar-brand h2 {
+    color: #F7F4EC;
+    font-size: 24px;
+    margin-bottom: 3px;
+}
+
+.sidebar-brand p {
+    color: #D9C8A8;
+    font-size: 11px;
+    margin-bottom: 0;
 }
 
 /* =========================
@@ -96,7 +126,6 @@ body {
     margin-bottom: 25px;
 }
 
-/* CARD DATA CUSTOMER */
 .penjualan-card {
     width: 100%;
     background-color: white;
@@ -112,13 +141,11 @@ body {
     margin-bottom: 20px;
 }
 
-/* WRAPPER TABEL */
 .penjualan-table-wrapper {
     width: 100%;
     overflow-x: auto;
 }
 
-/* TABEL PENJUALAN */
 .penjualan-table {
     width: 100%;
     border-collapse: collapse;
@@ -142,58 +169,19 @@ body {
     background-color: white;
 }
 
-/* DATA KOSONG */
 .penjualan-table .empty-data {
     color: #777;
     padding: 25px;
     text-align: center;
 }
 
-/* EFEK BARIS TABEL */
 .penjualan-table tbody tr:hover {
     background-color: #F7F7F4;
 }
 
 /* =========================
-   RESPONSIVE
-========================= */
-@media screen and (max-width: 768px) {
-    .container {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-        min-width: unset;
-    }
-
-    .sidebar nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 5px;
-    }
-
-    .sidebar nav a {
-        margin-bottom: 0;
-    }
-
-    .content {
-        padding: 20px;
-    }
-
-    .penjualan-card {
-        padding: 15px;
-    }
-
-    .penjualan-table {
-        min-width: 650px;
-    }
-}
-
-/* =========================
    HALAMAN POS
 ========================= */
-
 .pos-page {
     width: 100%;
     color: #252824;
@@ -216,7 +204,6 @@ body {
     color: #777;
 }
 
-/* BAGIAN ATAS POS */
 .pos-topbar {
     display: flex;
     gap: 12px;
@@ -250,7 +237,6 @@ body {
     flex: 1;
 }
 
-/* LAYOUT KATALOG DAN KERANJANG */
 .pos-layout {
     display: grid;
     grid-template-columns: 1.8fr 1fr;
@@ -258,7 +244,6 @@ body {
     align-items: stretch;
 }
 
-/* KATALOG */
 .pos-catalog {
     background-color: white;
     padding: 20px;
@@ -280,7 +265,6 @@ body {
     min-width: 0;
 }
 
-/* GRID BARANG */
 .pos-product-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -289,11 +273,7 @@ body {
 
 .pos-product {
     background-color: #183D2B;
-    background-image: linear-gradient(
-        160deg,
-        #D4C4A5,
-        #183D2B
-    );
+    background-image: linear-gradient(160deg, #D4C4A5, #183D2B);
     border: 1px solid #d5d5d5;
     border-radius: 9px;
     padding: 15px 10px;
@@ -340,7 +320,7 @@ body {
 }
 
 /* =========================
-   KERANJANG
+   KERANJANG POS
 ========================= */
 .pos-cart {
     background-color: white;
@@ -401,7 +381,6 @@ body {
     font-size: 12px;
 }
 
-/* ITEM KERANJANG */
 .pos-cart-item {
     display: flex;
     flex-direction: column;
@@ -469,7 +448,7 @@ body {
 }
 
 /* =========================
-   RINGKASAN
+   RINGKASAN POS
 ========================= */
 .pos-summary {
     padding: 20px;
@@ -520,48 +499,8 @@ body {
 }
 
 /* =========================
-   RESPONSIVE POS
-========================= */
-@media (max-width: 1100px) {
-    .pos-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .pos-product-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 768px) {
-    .pos-topbar {
-        flex-direction: column;
-    }
-
-    .pos-tools {
-        flex-direction: column;
-    }
-
-    .pos-product-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .pos-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 5px;
-    }
-}
-
-@media (max-width: 480px) {
-    .pos-product-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* =========================
    HALAMAN JURNAL
 ========================= */
-
 .jurnal-page {
     width: 100%;
     padding: 5px;
@@ -630,4 +569,1021 @@ body {
 .jurnal-table tfoot th {
     background-color: #654832;
     color: white;
+}
+
+/* ==============================
+   HALAMAN PROFIL CAMPORA
+============================== */
+.profil-page {
+    padding: 0 25px 25px;
+    color: #252824;
+}
+
+.profil-heading {
+    margin-bottom: 25px;
+}
+
+.profil-heading h1 {
+    color: #183D2B;
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+.profil-heading p {
+    color: #777;
+    font-size: 14px;
+}
+
+.profil-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.profil-about,
+.profil-card {
+    background: #F7F4EC;
+    border-radius: 14px;
+    padding: 23px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.profil-about h2,
+.profil-card h2 {
+    color: #183D2B;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.profil-banner {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.profil-brand {
+    color: #183D2B;
+    font-size: 30px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.profil-subtitle {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.profil-about hr,
+.profil-card hr {
+    border: none;
+    border-top: 1px solid #DED9CC;
+    margin: 17px 0;
+}
+
+.profil-description {
+    text-align: justify;
+    line-height: 1.8;
+}
+
+.profil-tujuan {
+    background: #E9E4D8;
+    padding: 16px;
+    border-radius: 10px;
+    margin-top: 20px;
+    text-align: justify;
+    line-height: 1.8;
+}
+
+.profil-tujuan h3 {
+    color: #183D2B;
+    margin-bottom: 8px;
+}
+
+.profil-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.profil-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #E8E3D9;
+    font-size: 13px;
+}
+
+.profil-info p {
+    color: #555;
+}
+
+.profil-info span {
+    color: #183D2B;
+    font-weight: 600;
+    text-align: right;
+}
+
+.profil-card h3 {
+    color: #183D2B;
+    font-size: 15px;
+}
+
+.admin-profil {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.admin-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #183D2B;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.admin-profil p {
+    color: #888;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* =========================
+   BANNER SAMBUTAN CAMPORA
+========================= */
+.profil-welcome {
+    background: linear-gradient(120deg, #183D2B, #315B40);
+    color: white;
+    padding: 28px 32px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 170px;
+}
+
+.profil-welcome span {
+    color: #D9C8A8;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.profil-welcome h1 {
+    color: white;
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.profil-welcome p {
+    color: #E9E4D8;
+    font-size: 13px;
+}
+
+.welcome-label {
+    border: 1px solid #D9C8A8;
+    color: #D9C8A8;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+/* =========================
+   HALAMAN AKUN
+========================= */
+.akun-page {
+    padding: 25px;
+}
+
+.akun-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.akun-heading {
+    margin-bottom: 0;
+}
+
+.akun-heading h2 {
+    color: #183D2B;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.akun-heading p {
+    color: #777;
+    font-size: 14px;
+}
+
+.akun-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.akun-contact-item {
+    color: #ecefee;
+    background: #16421e;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.akun-contact-item span {
+    color: #f4f2f0;
+}
+
+.akun-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+.akun-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+    color: #183D2B;
+}
+
+.akun-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.akun-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.akun-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.akun-form-group label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #183D2B;
+}
+
+.akun-form-group input,
+.akun-form-group select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #D8D8D0;
+    border-radius: 7px;
+    background-color: #FAFAF7;
+    font-size: 14px;
+}
+
+.akun-form-group input:focus,
+.akun-form-group select:focus {
+    outline: none;
+    border-color: #183D2B;
+}
+
+.akun-add-button {
+    align-self: flex-start;
+    display: inline-block;
+    background-color: #183D2B;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.akun-add-button:hover {
+    background-color: #654832;
+}
+
+.akun-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.akun-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.akun-table th,
+.akun-table td {
+    border: 1px solid #D8D8D0;
+    padding: 14px;
+}
+
+.akun-table th {
+    background-color: #183D2B;
+    color: white;
+    font-weight: bold;
+}
+
+.akun-table td {
+    background-color: white;
+    color: #333;
+}
+
+.akun-table tbody tr:hover {
+    background-color: #F5F3EC;
+}
+
+/* =========================
+   HALAMAN PEMBELIAN CAMPORA
+========================= */
+.pembelian-page {
+    padding: 25px;
+}
+
+/* HEADER PEMBELIAN */
+.pembelian-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.pembelian-heading h2 {
+    color: #183D2B;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.pembelian-heading p {
+    color: #777777;
+    font-size: 14px;
+}
+
+/* TOMBOL TAMBAH PEMBELIAN */
+.btn-tambah-pembelian {
+    display: inline-block;
+    background: #183D2B;
+    color: #FFFFFF;
+    padding: 12px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.btn-tambah-pembelian:hover {
+    background: #654832;
+}
+
+/* KARTU PEMBELIAN */
+.pembelian-card {
+    background: #FFFFFF;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+/* HEADER KARTU */
+.pembelian-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 15px;
+}
+
+.pembelian-card-header h3 {
+    color: #183D2B;
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.pembelian-card-header p {
+    color: #777777;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* LABEL PEMASOK */
+.supplier-label {
+    background: #E9E4D8;
+    color: #183D2B;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* STATUS PEMBELIAN */
+.status-pembelian {
+    display: inline-block;
+    background: #E9E4D8;
+    color: #183D2B;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* WRAPPER TABEL */
+.pembelian-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
+/* TABEL PEMBELIAN */
+.pembelian-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 13px;
+}
+
+.pembelian-table th,
+.pembelian-table td {
+    padding: 14px 12px;
+    border: 1px solid #D8D8D0;
+}
+
+.pembelian-table th {
+    background: #183D2B;
+    color: #FFFFFF;
+    font-weight: bold;
+}
+
+.pembelian-table td {
+    background: #FFFFFF;
+    color: #333333;
+}
+
+.pembelian-table tbody tr:hover td {
+    background: #F5F3EC;
+}
+
+.pembelian-table td[colspan="6"] {
+    color: #888888;
+    padding: 25px;
+    font-style: italic;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media screen and (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .sidebar nav a {
+        margin-bottom: 0;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .penjualan-card {
+        padding: 15px;
+    }
+
+    .penjualan-table {
+        min-width: 650px;
+    }
+
+    .pos-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .pos-topbar {
+        flex-direction: column;
+    }
+
+    .pos-tools {
+        flex-direction: column;
+    }
+
+    .pos-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pos-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .profil-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .akun-topbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .akun-contact {
+        align-items: flex-start;
+    }
+
+    .akun-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pembelian-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pembelian-page {
+        padding: 15px;
+    }
+
+    .pembelian-card {
+        padding: 18px;
+    }
+
+    .pembelian-card-header {
+        align-items: flex-start;
+    }
+
+    .pembelian-heading h2 {
+        font-size: 23px;
+    }
+}
+
+/* =========================
+   RESPONSIVE PROFIL
+========================= */
+@media (max-width: 500px) {
+    .profil-page {
+        padding: 15px;
+    }
+
+    .profil-banner {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        display: block;
+        border-radius: 10px;
+        margin-bottom: 18px;
+    }
+}
+
+/* =========================
+   RESPONSIVE POS
+========================= */
+@media (max-width: 1100px) {
+    .pos-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .pos-product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .pos-product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================
+   RESPONSIVE AKUN
+========================= */
+@media (max-width: 700px) {
+    .akun-page {
+        padding: 20px;
+    }
+
+    .akun-card {
+        padding: 20px;
+    }
+}
+
+
+/* =================================
+   CAMPORA ADVENTURE DARK HEADER
+================================= */
+
+.campora-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    background: #E9E4D8;
+}
+
+/* HEADER ATAS */
+
+.top-header {
+    width: 100%;
+    min-height: 36px;
+    padding: 8px 5%;
+    background: #101C18;
+    color: #CFC5AF;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+}
+
+.top-header-right {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.top-divider {
+    color: #85765B;
+}
+
+/* HEADER UTAMA */
+
+.main-header {
+    width: 100%;
+    min-height: 88px;
+    padding: 15px 5%;
+    background: #1B3027;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    border-bottom: 1px solid rgba(222, 207, 174, 0.2);
+}
+
+/* LOGO */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.brand-text h1 {
+    color: #F3EBDD;
+    font-size: 25px;
+    letter-spacing: 3px;
+}
+
+.brand-text p {
+    color: #C7B58E;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 4px;
+}
+
+/* NAVIGASI */
+.main-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 19px;
+    flex-wrap: wrap;
+}
+
+.main-navigation a {
+    color: #E8E2D5;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+    padding: 10px 0;
+    position: relative;
+}
+
+.main-navigation a:hover,
+.main-navigation a.active {
+    color: #D1B98F;
+}
+
+.main-navigation a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: 100%;
+    height: 2px;
+    background: #C5A878;
+}
+
+/* AKSI HEADER */
+
+.header-actions a {
+    color: #F3EBDD;
+    font-size: 28px;
+    text-decoration: none;
+}
+
+/* KONTEN */
+
+.content {
+    width: 100%;
+    min-height: 65vh;
+}
+
+/* DASHBOARD HERO */
+
+.dashboard-hero {
+    min-height: 490px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 65px 8%;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(9, 23, 17, 0.94),
+            rgba(12, 28, 20, 0.55),
+            rgba(12, 28, 20, 0.1)
+        ),
+        url("../Images/BackgroundCampora.Png");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(10, 20, 15, 0.45),
+        transparent 45%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.hero-label {
+    color: #D5BC8D;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.hero-content h2 {
+    color: #F5F0E5;
+    font-size: clamp(30px, 5vw, 54px);
+    line-height: 1.2;
+    letter-spacing: 1px;
+    margin: 22px 0;
+}
+
+.hero-content h2 span {
+    color: #D1B98F;
+}
+
+.hero-content p {
+    color: #E0DED4;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.hero-button {
+    display: inline-block;
+    padding: 14px 25px;
+    background: #C3A477;
+    color: #17251F;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    background: #E0C69A;
+    transform: translateY(-3px);
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 22px;
+    left: 8%;
+    right: 8%;
+    display: flex;
+    justify-content: space-between;
+    color: #D5CDBB;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* WELCOME SECTION */
+
+.dashboard-welcome {
+    padding: 55px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    background: #E9E4D8;
+}
+
+.section-label {
+    color: #987B50;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.dashboard-welcome h2 {
+    color: #183D2B;
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.dashboard-welcome p {
+    color: #66665D;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+.welcome-decoration {
+    text-align: center;
+    color: #183D2B;
+}
+
+.welcome-decoration span {
+    font-size: 48px;
+    font-weight: bold;
+    opacity: 0.25;
+}
+
+.welcome-decoration p {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* HALAMAN KOSONG */
+
+.empty-page {
+    padding: 60px 8%;
+    color: #183D2B;
+}
+
+/* FOOTER */
+
+.campora-footer {
+    width: 100%;
+    background: #101C18;
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #CFC5AF;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+
+    .main-header {
+        flex-wrap: wrap;
+    }
+
+    .main-navigation {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 17px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .top-header {
+        flex-direction: column;
+        gap: 7px;
+        text-align: center;
+    }
+
+    .top-header-right {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .main-header {
+        padding: 18px 5%;
+    }
+
+    .main-navigation {
+        gap: 12px;
+    }
+
+    .main-navigation a {
+        font-size: 11px;
+    }
+
+    .dashboard-hero {
+        min-height: 430px;
+        padding: 45px 7%;
+    }
+
+    .dashboard-welcome {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 40px 7%;
+    }
+
+    .welcome-decoration {
+        display: none;
+    }
+
+ 
+/* =========================
+   FOOTER FULL BOTTOM CAMPORA
+========================= */
+
+.campora-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.content {
+    flex: 1;
+    width: 100%;
+}
+
+.campora-footer {
+    width: 100%;
+    min-height: 100px;
+    margin-top: auto;
+    background: #101C18;
+    padding: 30px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #CFC5AF;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    border-top: 1px solid rgba(213, 188, 141, 0.25);
+}
+
+@media (max-width: 600px) {
+    .campora-footer {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 12px;
+    }
 }

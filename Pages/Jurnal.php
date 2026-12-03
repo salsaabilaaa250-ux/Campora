@@ -13,7 +13,7 @@
                         <th rowspan="2">Akun</th>
                         <th rowspan="2">Keterangan</th>
                         <th rowspan="2">Reff</th>
-                        <th colspan="2">Jurnal</th>
+                        <th colspan="2">Balance</th>
                     </tr>
                     <tr>
                         <th>Debit</th>
