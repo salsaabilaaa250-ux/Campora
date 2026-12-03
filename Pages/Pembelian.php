@@ -2,7 +2,6 @@
 <?php
 require_once __DIR__ . '/../Koneksi.php';
 
-// Mengambil data transaksi pembelian
 $queryPembelian = mysqli_query($conn, "
     SELECT
         p.ID_Pembelian,
@@ -34,14 +33,12 @@ $queryPembelian = mysqli_query($conn, "
             <p>Kelola transaksi pembelian barang dari pemasok CAMPORA.</p>
         </div>
 
-        <a href="index.php?page=tambah_pembelian"
-           class="btn-tambah-pembelian">
+        <a href="index.php?page=tambah_pembelian" class="btn-tambah-pembelian">
             + Tambah Pembelian
         </a>
     </div>
 
     <div class="pembelian-card">
-
         <div class="pembelian-card-header">
             <div>
                 <h3>Daftar Transaksi Pembelian</h3>
@@ -50,9 +47,7 @@ $queryPembelian = mysqli_query($conn, "
         </div>
 
         <div class="pembelian-table-wrapper">
-
             <table class="pembelian-table">
-
                 <thead>
                     <tr>
                         <th>No.</th>
@@ -61,87 +56,73 @@ $queryPembelian = mysqli_query($conn, "
                         <th>Pemasok</th>
                         <th>Total Pembelian</th>
                         <th>Status</th>
+                        <th>Aksi</th>
                     </tr>
                 </thead>
 
                 <tbody>
-
                     <?php
                     $no = 1;
 
-                    if (mysqli_num_rows($queryPembelian) > 0) {
-
+                    if ($queryPembelian && mysqli_num_rows($queryPembelian) > 0) {
                         while ($data = mysqli_fetch_assoc($queryPembelian)) {
                     ?>
+                        <tr>
+                            <td><?= $no++; ?></td>
 
-                    <tr>
-                        <td><?= $no++; ?></td>
+                            <td>
+                                <?= date('d/m/Y', strtotime($data['Tanggal_Pembelian'])); ?>
+                            </td>
 
-                        <td>
-                            <?= date('d/m/Y', strtotime($data['Tanggal_Pembelian'])); ?>
-                        </td>
+                            <td>
+                                <?= htmlspecialchars($data['Nomor_Faktur']); ?>
+                            </td>
 
-                        <td>
-                            <?= htmlspecialchars($data['Nomor_Faktur']); ?>
-                        </td>
+                            <td>
+                                <?= htmlspecialchars($data['Nama_Supplier']); ?>
+                            </td>
 
-                        <td>
-                            <?= htmlspecialchars($data['Nama_Supplier']); ?>
-                        </td>
+                            <td>
+                                Rp <?= number_format($data['Total_Pembelian'], 0, ',', '.'); ?>
+                            </td>
 
-                        <td>
-                            Rp <?= number_format($data['Total_Pembelian'], 0, ',', '.'); ?>
-                        </td>
+                            <td>
+                                <span class="status-pembelian">
+                                    <?= htmlspecialchars($data['Status_Pembelian']); ?>
+                                </span>
+                            </td>
 
-                        <td>
-                            <span class="status-pembelian">
-                                <?= htmlspecialchars($data['Status_Pembelian']); ?>
-                            </span>
-                        </td>
-                    </tr>
+                            <td>
+                                <a href="index.php?page=detail_pembelian&id=<?= $data['ID_Pembelian']; ?>"
+                                   class="btn-detail">
+                                    Detail
+                                </a>
 
+                                <a href="index.php?page=edit_pembelian&id=<?= $data['ID_Pembelian']; ?>"
+                                   class="btn-edit">
+                                    Edit
+                                </a>
+
+                                <a href="hapus_pembelian.php?id=<?= $data['ID_Pembelian']; ?>"
+                                   class="btn-hapus"
+                                   onclick="return confirm('Yakin ingin menghapus transaksi pembelian ini?')">
+                                    Hapus
+                                </a>
+                            </td>
+                        </tr>
                     <?php
                         }
                     } else {
                     ?>
-
-                    <!-- DATA CONTOH SEMENTARA -->
-
-                    <tr>
-                        <td>1</td>
-                        <td>03/12/2026</td>
-                        <td>INV-001</td>
-                        <td>PT Alam Outdoor</td>
-                        <td>Rp 2.500.000</td>
-                        <td><span class="status-pembelian">Lunas</span></td>
-                    </tr>
-
-                    <tr>
-                        <td>2</td>
-                        <td>04/12/2026</td>
-                        <td>INV-002</td>
-                        <td>CV Pendaki Jaya</td>
-                        <td>Rp 1.500.000</td>
-                        <td><span class="status-pembelian">Belum Lunas</span></td>
-                    </tr>
-
-                    <tr>
-                        <td>3</td>
-                        <td>05/12/2026</td>
-                        <td>INV-003</td>
-                        <td>PT Outdoor Kita</td>
-                        <td>Rp 3.000.000</td>
-                        <td><span class="status-pembelian">Lunas</span></td>
-                    </tr>
-
+                        <tr>
+                            <td colspan="7" style="text-align:center;">
+                                Belum ada transaksi pembelian.
+                            </td>
+                        </tr>
                     <?php } ?>
-
                 </tbody>
-
             </table>
-
         </div>
-
     </div>
 
 </div>
