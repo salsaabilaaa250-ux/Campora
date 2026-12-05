@@ -5,12 +5,11 @@ function simpanPenjualan($conn, $data) {
     mysqli_begin_transaction($conn);
 
     try {
-        $idPelanggan = 1; // Pembeli Umum
+        $idPelanggan = 1;
         $tanggal = date('Y-m-d');
         $status = 'Selesai';
         $nomorFaktur = 'PJ-' . date('YmdHis');
 
-        // Mengambil metode pembayaran
         $metodePembayaran = $data['Metode_Pembayaran'] ?? '';
 
         if (!in_array($metodePembayaran, ['Cash', 'QRIS'])) {
@@ -19,9 +18,10 @@ function simpanPenjualan($conn, $data) {
 
         if (
             empty($data['ID_Barang']) ||
-            empty($data['Jumlah'])
+            empty($data['Jumlah']) ||
+            count($data['ID_Barang']) !== count($data['Jumlah'])
         ) {
-            throw new Exception("Keranjang masih kosong.");
+            throw new Exception("Keranjang masih kosong atau tidak valid.");
         }
 
         // Simpan transaksi penjualan
@@ -50,6 +50,9 @@ function simpanPenjualan($conn, $data) {
         mysqli_stmt_execute($stmt);
         $idPenjualan = mysqli_insert_id($conn);
         mysqli_stmt_close($stmt);
+
+        $totalPenjualan = 0;
+        $totalJumlah = 0;
 
         // Simpan detail dan kurangi stok
         foreach ($data['ID_Barang'] as $i => $idBarang) {
@@ -116,7 +119,135 @@ function simpanPenjualan($conn, $data) {
             mysqli_stmt_bind_param($stmt, "ii", $jumlah, $idBarang);
             mysqli_stmt_execute($stmt);
             mysqli_stmt_close($stmt);
+
+            $totalPenjualan += $subtotal;
+            $totalJumlah += $jumlah;
         }
+
+        // Simpan penerimaan uang
+        $stmt = mysqli_prepare($conn, "
+            INSERT INTO penerimaan_uang
+            (
+                ID_Penjualan,
+                Metode_Penerimaan,
+                Jumlah_Penerimaan,
+                Tanggal_Penerimaan,
+                Jumlah
+            )
+            VALUES (?, ?, ?, ?, ?)
+        ");
+
+        mysqli_stmt_bind_param(
+            $stmt,
+            "isdsi",
+            $idPenjualan,
+            $metodePembayaran,
+            $totalPenjualan,
+            $tanggal,
+            $totalJumlah
+        );
+
+        mysqli_stmt_execute($stmt);
+        $idPenerimaan = mysqli_insert_id($conn);
+        mysqli_stmt_close($stmt);
+
+        // Tentukan akun berdasarkan metode pembayaran
+        $kodeAkunDebit = ($metodePembayaran === 'Cash') ? '101' : '102';
+
+        // Ambil ID akun Kas atau Bank/QRIS
+        $stmt = mysqli_prepare($conn, "
+            SELECT ID_Akun FROM akun WHERE Kode_Akun = ?
+        ");
+
+        mysqli_stmt_bind_param($stmt, "s", $kodeAkunDebit);
+        mysqli_stmt_execute($stmt);
+
+        $result = mysqli_stmt_get_result($stmt);
+        $akunDebit = mysqli_fetch_assoc($result);
+        mysqli_stmt_close($stmt);
+
+        // Ambil ID akun Penjualan
+        $kodeAkunKredit = '401';
+
+        $stmt = mysqli_prepare($conn, "
+            SELECT ID_Akun FROM akun WHERE Kode_Akun = ?
+        ");
+
+        mysqli_stmt_bind_param($stmt, "s", $kodeAkunKredit);
+        mysqli_stmt_execute($stmt);
+
+        $result = mysqli_stmt_get_result($stmt);
+        $akunKredit = mysqli_fetch_assoc($result);
+        mysqli_stmt_close($stmt);
+
+        if (!$akunDebit || !$akunKredit) {
+            throw new Exception("Akun untuk jurnal penjualan belum tersedia.");
+        }
+
+        $idAkunDebit = (int) $akunDebit['ID_Akun'];
+        $idAkunKredit = (int) $akunKredit['ID_Akun'];
+
+        $keterangan = "Penjualan melalui POS - " . $metodePembayaran;
+
+        // Jurnal debit: Kas atau Bank/QRIS
+        $stmt = mysqli_prepare($conn, "
+            INSERT INTO jurnal_umum
+            (
+                ID_Akun,
+                ID_Pembayaran,
+                ID_Penerimaan,
+                Tanggal_Jurnal,
+                Debit,
+                Kredit,
+                Keterangan,
+                Reff_Transaksi
+            )
+            VALUES (?, NULL, ?, ?, ?, 0, ?, ?)
+        ");
+
+        mysqli_stmt_bind_param(
+            $stmt,
+            "iisdss",
+            $idAkunDebit,
+            $idPenerimaan,
+            $tanggal,
+            $totalPenjualan,
+            $keterangan,
+            $nomorFaktur
+        );
+
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
+
+        // Jurnal kredit: Penjualan
+        $stmt = mysqli_prepare($conn, "
+            INSERT INTO jurnal_umum
+            (
+                ID_Akun,
+                ID_Pembayaran,
+                ID_Penerimaan,
+                Tanggal_Jurnal,
+                Debit,
+                Kredit,
+                Keterangan,
+                Reff_Transaksi
+            )
+            VALUES (?, NULL, ?, ?, 0, ?, ?, ?)
+        ");
+
+        mysqli_stmt_bind_param(
+            $stmt,
+            "iisdss",
+            $idAkunKredit,
+            $idPenerimaan,
+            $tanggal,
+            $totalPenjualan,
+            $keterangan,
+            $nomorFaktur
+        );
+
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
 
         mysqli_commit($conn);
 
@@ -126,6 +257,74 @@ function simpanPenjualan($conn, $data) {
         mysqli_rollback($conn);
         throw $e;
     }
+}
+
+
+// Mengambil seluruh data penjualan
+function getAllPenjualan($conn) {
+    $query = mysqli_query($conn, "
+        SELECT
+            p.ID_Penjualan,
+            p.Tanggal_Penjualan,
+            p.Nomor_Faktur,
+            p.Metode_Pembayaran,
+            pl.Nama_Pelanggan,
+            COALESCE(SUM(dp.Subtotal), 0) AS Total_Penjualan
+        FROM penjualan p
+        LEFT JOIN pelanggan pl
+            ON p.ID_Pelanggan = pl.ID_Pelanggan
+        LEFT JOIN detail_penjualan dp
+            ON p.ID_Penjualan = dp.ID_Penjualan
+        GROUP BY
+            p.ID_Penjualan,
+            p.Tanggal_Penjualan,
+            p.Nomor_Faktur,
+            p.Metode_Pembayaran,
+            pl.Nama_Pelanggan
+        ORDER BY p.ID_Penjualan DESC
+    ");
+
+    if (!$query) {
+        throw new Exception(
+            "Gagal mengambil data penjualan: " . mysqli_error($conn)
+        );
+    }
+
+    return $query;
+}
+
+
+// Mengambil detail penjualan berdasarkan ID
+function getDetailPenjualan($conn, $id) {
+    $stmt = mysqli_prepare($conn, "
+        SELECT
+            p.ID_Penjualan,
+            p.Tanggal_Penjualan,
+            p.Nomor_Faktur,
+            p.Metode_Pembayaran,
+            pl.Nama_Pelanggan,
+            b.Kode_Barang,
+            b.Nama_Barang,
+            dp.Harga_Jual,
+            dp.Jumlah,
+            dp.Subtotal
+        FROM penjualan p
+        JOIN pelanggan pl
+            ON p.ID_Pelanggan = pl.ID_Pelanggan
+        JOIN detail_penjualan dp
+            ON p.ID_Penjualan = dp.ID_Penjualan
+        JOIN barang b
+            ON dp.ID_Barang = b.ID_Barang
+        WHERE p.ID_Penjualan = ?
+    ");
+
+    mysqli_stmt_bind_param($stmt, "i", $id);
+    mysqli_stmt_execute($stmt);
+
+    $result = mysqli_stmt_get_result($stmt);
+    mysqli_stmt_close($stmt);
+
+    return $result;
 }
 
 ?>

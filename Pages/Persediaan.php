@@ -47,7 +47,6 @@ $jumlahKategori = mysqli_fetch_assoc($queryKategori)['total_kategori'];
         <div>
             <span class="persediaan-label">INVENTORY MANAGEMENT</span>
             <h2>Persediaan Barang</h2>
-            <p>Kelola data perlengkapan outdoor dan pantau ketersediaan stok CAMPORA.</p>
         </div>
     </div>
     <div class="persediaan-summary">
