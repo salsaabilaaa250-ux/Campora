@@ -1,3 +1,47 @@
+
+<?php
+require_once __DIR__ . '/../Koneksi.php';
+
+// Mengambil data barang beserta kategori dari database
+$queryBarang = mysqli_query($conn, "
+    SELECT
+        b.ID_Barang,
+        b.ID_Kategori,
+        b.Kode_Barang,
+        b.Nama_Barang,
+        b.Harga_Jual,
+        b.Stock,
+        b.Gambar,
+        k.Nama_Kategori
+    FROM barang b
+    LEFT JOIN kategori_barang k
+        ON b.ID_Kategori = k.ID_Kategori
+    ORDER BY b.Nama_Barang ASC
+");
+
+// Mengambil semua kategori
+$queryKategori = mysqli_query($conn, "
+    SELECT *
+    FROM kategori_barang
+    ORDER BY Nama_Kategori ASC
+");
+
+// Menyiapkan data barang untuk JavaScript
+$daftarBarang = [];
+
+while ($barang = mysqli_fetch_assoc($queryBarang)) {
+    $daftarBarang[] = [
+        'id' => (int) $barang['ID_Barang'],
+        'kode' => $barang['Kode_Barang'],
+        'nama' => $barang['Nama_Barang'],
+        'harga' => (float) $barang['Harga_Jual'],
+        'stok' => (int) $barang['Stock'],
+        'gambar' => $barang['Gambar'],
+        'kategori' => $barang['Nama_Kategori'] ?? ''
+    ];
+}
+?>
+
 <div class="pos-page">
 
     <div class="pos-header">
@@ -12,7 +56,7 @@
             <option>Pembeli Umum</option>
         </select>
 
-        <input type="date">
+        <input type="date" value="<?= date('Y-m-d') ?>">
     </div>
 
     <div class="pos-layout">
@@ -21,83 +65,91 @@
         <div class="pos-catalog">
 
             <div class="pos-tools">
-                <select>
-                    <option>Semua Kategori</option>
-                    <option>Tenda</option>
-                    <option>Tas</option>
-                    <option>Peralatan Camping</option>
+
+                <select id="filterKategori">
+                    <option value="">Semua Kategori</option>
+
+                    <?php while ($kategori = mysqli_fetch_assoc($queryKategori)) : ?>
+                        <option value="<?= htmlspecialchars($kategori['Nama_Kategori']) ?>">
+                            <?= htmlspecialchars($kategori['Nama_Kategori']) ?>
+                        </option>
+                    <?php endwhile; ?>
+
                 </select>
 
-                <input type="text" placeholder="Cari nama barang...">
-            </div>
-
-            <div class="pos-product-grid">
-
-                <div class="pos-product" onclick="tambahBarang(1)" role="button">
-                    <div class="pos-product-image">🏕️</div>
-                    <h4>Tenda Camping</h4>
-                    <small>SKU: TND-001</small>
-                    <strong>Rp 850.000</strong>
-                    <span>Stok 15</span>
-                </div>
-
-                <div class="pos-product" onclick="tambahBarang(2)" role="button">
-                    <div class="pos-product-image">🎒</div>
-                    <h4>Tas Carrier</h4>
-                    <small>SKU: TSC-001</small>
-                    <strong>Rp 450.000</strong>
-                    <span>Stok 20</span>
-                </div>
-
-                <div class="pos-product" onclick="tambahBarang(3)" role="button">
-                    <div class="pos-product-image">🛏️</div>
-                    <h4>Sleeping Bag</h4>
-                    <small>SKU: SBG-001</small>
-                    <strong>Rp 250.000</strong>
-                    <span>Stok 30</span>
-                </div>
-
-                <div class="pos-product" onclick="tambahBarang(4)" role="button">
-                    <div class="pos-product-image">🥾</div>
-                    <h4>Sepatu Hiking</h4>
-                    <small>SKU: SPH-001</small>
-                    <strong>Rp 750.000</strong>
-                    <span>Stok 12</span>
-                </div>
-
-                <div class="pos-product" onclick="tambahBarang(5)" role="button">
-                    <div class="pos-product-image">🔦</div>
-                    <h4>Headlamp</h4>
-                    <small>SKU: HLP-001</small>
-                    <strong>Rp 150.000</strong>
-                    <span>Stok 25</span>
-                </div>
-
-                <div class="pos-product" onclick="tambahBarang(6)" role="button">
-                    <div class="pos-product-image">🍳</div>
-                    <h4>Kompor Portable</h4>
-                    <small>SKU: KMP-001</small>
-                    <strong>Rp 350.000</strong>
-                    <span>Stok 10</span>
-                </div>
-
-                <div class="pos-product" onclick="tambahBarang(7)" role="button">
-                    <div class="pos-product-image">🪑</div>
-                    <h4>Kursi Camping</h4>
-                    <small>SKU: KRC-001</small>
-                    <strong>Rp 200.000</strong>
-                    <span>Stok 18</span>
-                </div>
-
-                <div class="pos-product" onclick="tambahBarang(8)" role="button">
-                    <div class="pos-product-image">🧴</div>
-                    <h4>Botol Minum</h4>
-                    <small>SKU: BTM-001</small>
-                    <strong>Rp 100.000</strong>
-                    <span>Stok 40</span>
-                </div>
+                <input
+                    type="text"
+                    id="cariBarang"
+                    placeholder="Cari nama barang..."
+                >
 
             </div>
+
+            <div class="pos-product-grid" id="daftarProduk">
+
+                <?php if (count($daftarBarang) > 0) : ?>
+
+                    <?php foreach ($daftarBarang as $barang) : ?>
+
+                        <div
+                            class="pos-product"
+                            data-id="<?= $barang['id'] ?>"
+                            data-nama="<?= htmlspecialchars($barang['nama']) ?>"
+                            data-kategori="<?= htmlspecialchars($barang['kategori']) ?>"
+                            onclick="tambahBarang(<?= $barang['id'] ?>)"
+                            role="button"
+                        >
+
+                            <div class="pos-product-image">
+
+                                <?php if (!empty($barang['gambar'])) : ?>
+
+                                    <img
+                                        src="<?= htmlspecialchars($barang['gambar']) ?>"
+                                        alt="<?= htmlspecialchars($barang['nama']) ?>"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                    >
+
+                                    <span style="display:none;">🏕️</span>
+
+                                <?php else : ?>
+
+                                    <span>🏕️</span>
+
+                                <?php endif; ?>
+
+                            </div>
+
+                            <h4><?= htmlspecialchars($barang['nama']) ?></h4>
+
+                            <small>
+                                SKU: <?= htmlspecialchars($barang['kode']) ?>
+                            </small>
+
+                            <strong>
+                                Rp <?= number_format($barang['harga'], 0, ',', '.') ?>
+                            </strong>
+
+                            <span>
+                                Stok <?= $barang['stok'] ?>
+                            </span>
+
+                            <?php if ($barang['stok'] <= 0) : ?>
+                                <small style="color:red;">Stok Habis</small>
+                            <?php endif; ?>
+
+                        </div>
+
+                    <?php endforeach; ?>
+
+                <?php else : ?>
+
+                    <p>Belum ada barang di persediaan.</p>
+
+                <?php endif; ?>
+
+            </div>
+
         </div>
 
         <!-- KERANJANG -->
@@ -109,11 +161,13 @@
             </div>
 
             <div class="pos-cart-items" id="cartItems">
+
                 <div class="pos-cart-empty">
                     <div>🛒</div>
                     <p>Belum ada barang</p>
                     <small>Pilih barang dari katalog</small>
                 </div>
+
             </div>
 
             <!-- RINGKASAN -->
@@ -144,22 +198,19 @@
                 </button>
 
             </div>
+
         </div>
 
     </div>
+
 </div>
 
 <script>
-const daftarBarang = [
-    {id: 1, nama: "Tenda Camping", harga: 850000, stok: 15},
-    {id: 2, nama: "Tas Carrier", harga: 450000, stok: 20},
-    {id: 3, nama: "Sleeping Bag", harga: 250000, stok: 30},
-    {id: 4, nama: "Sepatu Hiking", harga: 750000, stok: 12},
-    {id: 5, nama: "Headlamp", harga: 150000, stok: 25},
-    {id: 6, nama: "Kompor Portable", harga: 350000, stok: 10},
-    {id: 7, nama: "Kursi Camping", harga: 200000, stok: 18},
-    {id: 8, nama: "Botol Minum", harga: 100000, stok: 40}
-];
+// Data barang diambil langsung dari database
+const daftarBarang = <?= json_encode(
+    $daftarBarang,
+    JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP
+) ?>;
 
 let keranjang = [];
 
@@ -167,58 +218,97 @@ function formatRupiah(angka) {
     return "Rp " + angka.toLocaleString("id-ID");
 }
 
+// Menambahkan barang ke keranjang
 function tambahBarang(id) {
+
     const barang = daftarBarang.find(item => item.id === id);
     const itemKeranjang = keranjang.find(item => item.id === id);
 
+    if (!barang) return;
+
+    if (barang.stok <= 0) {
+        alert("Stok barang habis!");
+        return;
+    }
+
     if (itemKeranjang) {
+
         if (itemKeranjang.jumlah >= barang.stok) {
             alert("Jumlah barang melebihi stok!");
             return;
         }
 
         itemKeranjang.jumlah++;
+
     } else {
+
         keranjang.push({
             ...barang,
             jumlah: 1
         });
+
     }
 
     tampilkanKeranjang();
 }
 
+// Mengubah jumlah barang
 function ubahJumlah(id, perubahan) {
+
     const barang = daftarBarang.find(item => item.id === id);
     const item = keranjang.find(item => item.id === id);
 
-    if (!item) return;
+    if (!item || !barang) return;
 
-    item.jumlah += perubahan;
+    const jumlahBaru = item.jumlah + perubahan;
 
-    if (item.jumlah > barang.stok) {
-        item.jumlah = barang.stok;
+    if (jumlahBaru > barang.stok) {
         alert("Jumlah barang melebihi stok!");
+        return;
     }
 
-    if (item.jumlah <= 0) {
-        keranjang = keranjang.filter(item => item.id !== id);
+    if (jumlahBaru <= 0) {
+        hapusBarang(id);
+        return;
     }
+
+    item.jumlah = jumlahBaru;
 
     tampilkanKeranjang();
 }
 
+// Menghapus barang dari keranjang
 function hapusBarang(id) {
+
     keranjang = keranjang.filter(item => item.id !== id);
+
     tampilkanKeranjang();
 }
 
+// Mengamankan teks saat ditampilkan ke HTML
+function escapeHTML(teks) {
+
+    return String(teks).replace(/[&<>"']/g, function (karakter) {
+        return {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        }[karakter];
+    });
+
+}
+
+// Menampilkan isi keranjang
 function tampilkanKeranjang() {
+
     const cartItems = document.getElementById("cartItems");
 
     cartItems.innerHTML = "";
 
     if (keranjang.length === 0) {
+
         cartItems.innerHTML = `
             <div class="pos-cart-empty">
                 <div>🛒</div>
@@ -226,13 +316,16 @@ function tampilkanKeranjang() {
                 <small>Pilih barang dari katalog</small>
             </div>
         `;
+
     }
 
     keranjang.forEach(item => {
+
         cartItems.innerHTML += `
             <div class="pos-cart-item">
+
                 <div class="pos-cart-item-info">
-                    <strong>${item.nama}</strong>
+                    <strong>${escapeHTML(item.nama)}</strong>
                     <small>${formatRupiah(item.harga)}</small>
                 </div>
 
@@ -246,10 +339,14 @@ function tampilkanKeranjang() {
                     ${formatRupiah(item.harga * item.jumlah)}
                 </div>
 
-                <button class="pos-remove-button"
-                    onclick="hapusBarang(${item.id})">×</button>
+                <button
+                    class="pos-remove-button"
+                    onclick="hapusBarang(${item.id})"
+                >×</button>
+
             </div>
         `;
+
     });
 
     const kuantitas = keranjang.reduce(
@@ -263,12 +360,46 @@ function tampilkanKeranjang() {
     document.getElementById("jumlahBarang").textContent =
         kuantitas + " Barang";
 
-    document.getElementById("totalKuantitas").textContent = kuantitas;
+    document.getElementById("totalKuantitas").textContent =
+        kuantitas;
 
     document.getElementById("subtotal").textContent =
         formatRupiah(harga);
 
     document.getElementById("totalHarga").textContent =
         formatRupiah(harga);
+
+}
+
+// Pencarian barang
+document.getElementById("cariBarang").addEventListener("input", filterBarang);
+
+// Filter kategori
+document.getElementById("filterKategori").addEventListener("change", filterBarang);
+
+function filterBarang() {
+
+    const kataKunci = document
+        .getElementById("cariBarang")
+        .value.toLowerCase();
+
+    const kategori = document
+        .getElementById("filterKategori")
+        .value.toLowerCase();
+
+    const produk = document.querySelectorAll(".pos-product");
+
+    produk.forEach(item => {
+
+        const nama = item.dataset.nama.toLowerCase();
+        const namaKategori = item.dataset.kategori.toLowerCase();
+
+        const cocokNama = nama.includes(kataKunci);
+        const cocokKategori = kategori === "" || namaKategori === kategori;
+
+        item.style.display = cocokNama && cocokKategori ? "" : "none";
+
+    });
+
 }
 </script>

@@ -12,7 +12,7 @@ $supplier = getAllSupplier($conn);
 $kategori = getAllKategori($conn);
 $barang = getAllBarang($conn);
 
-// Memproses form pembelian
+// Menyimpan transaksi pembelian
 if (isset($_POST['simpan_pembelian'])) {
 
     try {
@@ -27,6 +27,7 @@ if (isset($_POST['simpan_pembelian'])) {
         $pesan = $e->getMessage();
 
     }
+
 }
 
 ?>
@@ -61,7 +62,6 @@ if (isset($_POST['simpan_pembelian'])) {
                     <label>Supplier</label>
 
                     <select name="ID_Supplier" required>
-
                         <option value="">Pilih Supplier</option>
 
                         <?php while ($s = mysqli_fetch_assoc($supplier)): ?>
@@ -101,7 +101,6 @@ if (isset($_POST['simpan_pembelian'])) {
 
         </div>
 
-
         <!-- DAFTAR BARANG -->
         <div class="form-pembelian-section">
 
@@ -125,19 +124,15 @@ if (isset($_POST['simpan_pembelian'])) {
                             <label>Jenis Barang</label>
 
                             <select name="jenis[]" onchange="ubahJenis(this)" required>
-
                                 <option value="baru">Barang Baru</option>
                                 <option value="lama">Barang Lama</option>
-
                             </select>
                         </div>
-
 
                         <div class="form-group">
                             <label>Barang Terdaftar</label>
 
                             <select name="ID_Barang[]" disabled>
-
                                 <option value="">Pilih Barang</option>
 
                                 <?php while ($b = mysqli_fetch_assoc($barang)): ?>
@@ -152,12 +147,10 @@ if (isset($_POST['simpan_pembelian'])) {
                             </select>
                         </div>
 
-
                         <div class="form-group">
                             <label>Kategori Barang Baru</label>
 
                             <select name="ID_Kategori[]" required>
-
                                 <option value="">Pilih Kategori</option>
 
                                 <?php while ($k = mysqli_fetch_assoc($kategori)): ?>
@@ -171,7 +164,6 @@ if (isset($_POST['simpan_pembelian'])) {
                             </select>
                         </div>
 
-
                         <div class="form-group">
                             <label>Kode Barang Baru</label>
 
@@ -183,7 +175,6 @@ if (isset($_POST['simpan_pembelian'])) {
                             >
                         </div>
 
-
                         <div class="form-group">
                             <label>Nama Barang Baru</label>
 
@@ -194,7 +185,6 @@ if (isset($_POST['simpan_pembelian'])) {
                                 required
                             >
                         </div>
-
 
                         <div class="form-group">
                             <label>Harga Jual</label>
@@ -208,7 +198,6 @@ if (isset($_POST['simpan_pembelian'])) {
                             >
                         </div>
 
-
                         <div class="form-group">
                             <label>Gambar Barang Baru</label>
 
@@ -219,7 +208,6 @@ if (isset($_POST['simpan_pembelian'])) {
                                 required
                             >
                         </div>
-
 
                         <div class="form-group">
                             <label>Harga Beli</label>
@@ -232,7 +220,6 @@ if (isset($_POST['simpan_pembelian'])) {
                                 required
                             >
                         </div>
-
 
                         <div class="form-group">
                             <label>Jumlah Pembelian</label>
@@ -263,7 +250,6 @@ if (isset($_POST['simpan_pembelian'])) {
 
         </div>
 
-
         <!-- TOMBOL -->
         <div style="display:flex; gap:12px; margin-top:25px; flex-wrap:wrap;">
 
@@ -280,7 +266,6 @@ if (isset($_POST['simpan_pembelian'])) {
     </form>
 
 </div>
-
 
 <style>
 
@@ -369,7 +354,6 @@ if (isset($_POST['simpan_pembelian'])) {
 
 </style>
 
-
 <script>
 
 function ubahJenis(select) {
@@ -434,7 +418,6 @@ function ubahJenis(select) {
 
 }
 
-
 function tambahBaris() {
 
     const daftar = document.getElementById('daftar-barang');
@@ -462,7 +445,6 @@ function tambahBaris() {
 
 }
 
-
 function hapusBaris(button) {
 
     const daftar = document.getElementById('daftar-barang');
@@ -479,7 +461,6 @@ function hapusBaris(button) {
     }
 
 }
-
 
 // Mengatur jenis barang pertama
 document.querySelectorAll('[name="jenis[]"]').forEach(select => {

@@ -1,6 +1,10 @@
+
 <?php
 
-// Mengambil seluruh data transaksi pembelian
+// ==========================================
+// 1. MENGAMBIL SELURUH DATA PEMBELIAN
+// ==========================================
+
 function getAllPembelian($conn) {
 
     $query = mysqli_query($conn, "
@@ -29,7 +33,10 @@ function getAllPembelian($conn) {
 }
 
 
-// Mengambil detail transaksi pembelian berdasarkan ID
+// ==========================================
+// 2. MENGAMBIL DETAIL PEMBELIAN
+// ==========================================
+
 function getDetailPembelian($conn, $id) {
 
     $stmt = mysqli_prepare($conn, "
@@ -59,10 +66,11 @@ function getDetailPembelian($conn, $id) {
     return $data;
 }
 
-?>
 
+// ==========================================
+// 3. MENYIMPAN TRANSAKSI PEMBELIAN
+// ==========================================
 
-// Menyimpan transaksi pembelian dan memperbarui stok
 function simpanPembelian($conn, $data, $files) {
 
     mysqli_begin_transaction($conn);
@@ -86,6 +94,7 @@ function simpanPembelian($conn, $data, $files) {
         ) {
             throw new Exception("Tambahkan minimal satu barang.");
         }
+
 
         // Menyimpan transaksi pembelian
         $stmt = mysqli_prepare($conn, "
@@ -119,6 +128,8 @@ function simpanPembelian($conn, $data, $files) {
                 throw new Exception("Jumlah dan harga beli harus lebih dari 0.");
             }
 
+
+            // BARANG LAMA
             if ($jenis == 'lama') {
 
                 $idBarang = (int) $data['ID_Barang'][$i];
@@ -147,6 +158,8 @@ function simpanPembelian($conn, $data, $files) {
                     throw new Exception("Barang tidak ditemukan.");
                 }
 
+
+            // BARANG BARU
             } elseif ($jenis == 'baru') {
 
                 $idKategori = (int) $data['ID_Kategori'][$i];
@@ -162,6 +175,7 @@ function simpanPembelian($conn, $data, $files) {
                 ) {
                     throw new Exception("Data barang baru belum lengkap.");
                 }
+
 
                 // Memeriksa kode barang agar tidak duplikat
                 $stmt = mysqli_prepare($conn, "
@@ -182,6 +196,7 @@ function simpanPembelian($conn, $data, $files) {
                     throw new Exception("Kode barang sudah digunakan.");
                 }
 
+
                 // Memproses gambar barang
                 if (
                     !isset($files['Gambar']['error'][$i]) ||
@@ -194,7 +209,10 @@ function simpanPembelian($conn, $data, $files) {
                 $namaFile = $files['Gambar']['name'][$i];
                 $ukuran = $files['Gambar']['size'][$i];
 
-                $ekstensi = strtolower(pathinfo($namaFile, PATHINFO_EXTENSION));
+                $ekstensi = strtolower(
+                    pathinfo($namaFile, PATHINFO_EXTENSION)
+                );
+
                 $ekstensiDiizinkan = ['jpg', 'jpeg', 'png', 'webp'];
 
                 if (!in_array($ekstensi, $ekstensiDiizinkan)) {
@@ -209,15 +227,22 @@ function simpanPembelian($conn, $data, $files) {
                     throw new Exception("File yang diunggah bukan gambar yang valid.");
                 }
 
+
+                // Menentukan folder penyimpanan gambar
                 $folderGambar = __DIR__ . '/../Assets/Images/produk/';
 
                 if (!is_dir($folderGambar)) {
+
                     if (!mkdir($folderGambar, 0775, true)) {
                         throw new Exception("Folder penyimpanan gambar gagal dibuat.");
                     }
+
                 }
 
+
+                // Menyimpan file gambar
                 $namaSimpan = uniqid('produk_', true) . '.' . $ekstensi;
+
                 $lokasiGambar = $folderGambar . $namaSimpan;
 
                 if (!move_uploaded_file($tmpName, $lokasiGambar)) {
@@ -228,7 +253,8 @@ function simpanPembelian($conn, $data, $files) {
 
                 $pathGambar = 'Assets/Images/produk/' . $namaSimpan;
 
-                // Menambahkan barang baru
+
+                // Menambahkan barang baru ke database
                 $stmt = mysqli_prepare($conn, "
                     INSERT INTO barang
                     (ID_Kategori, Kode_Barang, Nama_Barang, Harga_Jual, Stock, Gambar)
@@ -251,14 +277,19 @@ function simpanPembelian($conn, $data, $files) {
 
                 mysqli_stmt_close($stmt);
 
+
             } else {
+
                 throw new Exception("Jenis barang tidak valid.");
+
             }
 
 
-            // Menyimpan detail pembelian
+            // Menghitung subtotal pembelian
             $subtotal = $harga * $jumlah;
 
+
+            // Menyimpan detail pembelian
             $stmt = mysqli_prepare($conn, "
                 INSERT INTO detail_pembelian
                 (ID_Pembelian, ID_Barang, Subtotal, Harga, Jumlah)
@@ -287,28 +318,44 @@ function simpanPembelian($conn, $data, $files) {
                 WHERE ID_Barang = ?
             ");
 
-            mysqli_stmt_bind_param($stmt, "ii", $jumlah, $idBarang);
+            mysqli_stmt_bind_param(
+                $stmt,
+                "ii",
+                $jumlah,
+                $idBarang
+            );
+
             mysqli_stmt_execute($stmt);
 
             mysqli_stmt_close($stmt);
 
         }
 
+
+        // Menyelesaikan transaksi
         mysqli_commit($conn);
 
         return $idPembelian;
 
+
     } catch (Throwable $e) {
 
+        // Membatalkan transaksi jika terjadi kesalahan
         mysqli_rollback($conn);
+
 
         // Menghapus gambar jika transaksi gagal
         foreach ($gambarBaru as $gambar) {
+
             if (file_exists($gambar)) {
                 unlink($gambar);
             }
+
         }
 
         throw $e;
+
     }
+
 }
+
