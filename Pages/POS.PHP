@@ -1,4 +1,3 @@
-
 <div class="pos-page">
 
     <div class="pos-header">

@@ -1,28 +1,12 @@
 
 <?php
-require_once __DIR__ . '/../Koneksi.php';
 
-$queryPembelian = mysqli_query($conn, "
-    SELECT
-        p.ID_Pembelian,
-        p.Nomor_Faktur,
-        p.Tanggal_Pembelian,
-        p.Status_Pembelian,
-        s.Nama_Supplier,
-        COALESCE(SUM(dp.Subtotal), 0) AS Total_Pembelian
-    FROM pembelian p
-    JOIN supplier s
-        ON p.ID_Supplier = s.ID_Supplier
-    LEFT JOIN detail_pembelian dp
-        ON p.ID_Pembelian = dp.ID_Pembelian
-    GROUP BY
-        p.ID_Pembelian,
-        p.Nomor_Faktur,
-        p.Tanggal_Pembelian,
-        p.Status_Pembelian,
-        s.Nama_Supplier
-    ORDER BY p.Tanggal_Pembelian DESC
-");
+require_once __DIR__ . '/../Koneksi.php';
+require_once __DIR__ . '/../Function/PembelianFunction.php';
+
+// Mengambil data pembelian melalui Function
+$queryPembelian = getAllPembelian($conn);
+
 ?>
 
 <div class="pembelian-page">
@@ -39,6 +23,7 @@ $queryPembelian = mysqli_query($conn, "
     </div>
 
     <div class="pembelian-card">
+
         <div class="pembelian-card-header">
             <div>
                 <h3>Daftar Transaksi Pembelian</h3>
@@ -47,7 +32,9 @@ $queryPembelian = mysqli_query($conn, "
         </div>
 
         <div class="pembelian-table-wrapper">
+
             <table class="pembelian-table">
+
                 <thead>
                     <tr>
                         <th>No.</th>
@@ -61,13 +48,17 @@ $queryPembelian = mysqli_query($conn, "
                 </thead>
 
                 <tbody>
+
                     <?php
                     $no = 1;
 
                     if ($queryPembelian && mysqli_num_rows($queryPembelian) > 0) {
+
                         while ($data = mysqli_fetch_assoc($queryPembelian)) {
                     ?>
+
                         <tr>
+
                             <td><?= $no++; ?></td>
 
                             <td>
@@ -93,6 +84,7 @@ $queryPembelian = mysqli_query($conn, "
                             </td>
 
                             <td>
+
                                 <a href="index.php?page=detail_pembelian&id=<?= $data['ID_Pembelian']; ?>"
                                    class="btn-detail">
                                     Detail
@@ -108,21 +100,31 @@ $queryPembelian = mysqli_query($conn, "
                                    onclick="return confirm('Yakin ingin menghapus transaksi pembelian ini?')">
                                     Hapus
                                 </a>
+
                             </td>
+
                         </tr>
+
                     <?php
                         }
+
                     } else {
                     ?>
+
                         <tr>
                             <td colspan="7" style="text-align:center;">
                                 Belum ada transaksi pembelian.
                             </td>
                         </tr>
+
                     <?php } ?>
+
                 </tbody>
+
             </table>
+
         </div>
+
     </div>
 
 </div>

@@ -1,10 +1,5 @@
-
-/* =========================
-   HALAMAN LAPORAN
-========================= */
-
 .laporan-page {
-    padding: 30px;
+    padding: 5px 10px 10px 10px;
     color: #252824;
     min-height: 500px;
 }

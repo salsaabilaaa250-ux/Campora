@@ -191,6 +191,10 @@ $page = isset($_GET['page']) ? strtolower($_GET['page']) : 'dashboard';
 
             include 'Pages/Pembelian.php';
 
+        } elseif ($page == 'tambah_pembelian') {
+
+            include 'Pages/TambahPembelian.php';
+
         } elseif ($page == 'penjualan') {
 
             include 'Pages/Penjualan.php';

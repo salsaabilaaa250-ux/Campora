@@ -49,18 +49,18 @@
                 <h2>Informasi CAMPORA</h2>
 
                 <div class="profil-info">
-                    <p>📷 Instagram</p>
+                    <p>Instagram</p>
                     <span>@CamporaOutdoor</span>
                 </div>
 
                 <div class="profil-info">
-                    <p>✉️ Email</p>
+                    <p>Email</p>
                     <span>InfoCampora@gmail.com</span>
                 </div>
 
                 <div class="profil-info">
-                    <p>🌐 Website</p>
-                    <span>CamporaOutdoor.com</span>
+                    <p>Alamat</p>
+                    <span>Jl. Raya Cimanggis, Depok</span>
                 </div>
 
                 <hr>
