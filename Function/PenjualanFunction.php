@@ -1,3 +1,4 @@
+
 <?php
 
 function simpanPenjualan($conn, $data) {
@@ -9,6 +10,13 @@ function simpanPenjualan($conn, $data) {
         $status = 'Selesai';
         $nomorFaktur = 'PJ-' . date('YmdHis');
 
+        // Mengambil metode pembayaran
+        $metodePembayaran = $data['Metode_Pembayaran'] ?? '';
+
+        if (!in_array($metodePembayaran, ['Cash', 'QRIS'])) {
+            throw new Exception("Metode pembayaran tidak valid.");
+        }
+
         if (
             empty($data['ID_Barang']) ||
             empty($data['Jumlah'])
@@ -19,17 +27,24 @@ function simpanPenjualan($conn, $data) {
         // Simpan transaksi penjualan
         $stmt = mysqli_prepare($conn, "
             INSERT INTO penjualan
-            (ID_Pelanggan, Tanggal_Penjualan, Status_Penjualan, Nomor_Faktur)
-            VALUES (?, ?, ?, ?)
+            (
+                ID_Pelanggan,
+                Tanggal_Penjualan,
+                Status_Penjualan,
+                Nomor_Faktur,
+                Metode_Pembayaran
+            )
+            VALUES (?, ?, ?, ?, ?)
         ");
 
         mysqli_stmt_bind_param(
             $stmt,
-            "isss",
+            "issss",
             $idPelanggan,
             $tanggal,
             $status,
-            $nomorFaktur
+            $nomorFaktur,
+            $metodePembayaran
         );
 
         mysqli_stmt_execute($stmt);
