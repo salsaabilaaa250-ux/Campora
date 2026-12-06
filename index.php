@@ -20,6 +20,7 @@ $page = isset($_GET['page']) ? strtolower($_GET['page']) : 'dashboard';
     <link rel="stylesheet" href="Assets/css/POS.css">
     <link rel="stylesheet" href="Assets/css/Penjualan.css">
     <link rel="stylesheet" href="Assets/css/Pembelian.css">
+    <link rel="stylesheet" href="Assets/css/Beban.css">
     <link rel="stylesheet" href="Assets/css/Persediaan.css">
     <link rel="stylesheet" href="Assets/css/Jurnal.css">
     <link rel="stylesheet" href="Assets/css/Laporan.css">
@@ -82,6 +83,11 @@ $page = isset($_GET['page']) ? strtolower($_GET['page']) : 'dashboard';
             <a href="index.php?page=pembelian"
                class="<?= $page == 'pembelian' ? 'active' : '' ?>">
                 Pembelian
+            </a>
+
+            <a href="index.php?page=beban"
+               class="<?= $page == 'beban' ? 'active' : '' ?>">
+                Beban
             </a>
 
             <a href="index.php?page=penjualan"
@@ -194,6 +200,10 @@ $page = isset($_GET['page']) ? strtolower($_GET['page']) : 'dashboard';
         } elseif ($page == 'tambah_pembelian') {
 
             include 'Pages/TambahPembelian.php';
+
+        } elseif ($page == 'beban') {
+
+            include 'Pages/Beban.php';
 
         } elseif ($page == 'penjualan') {
 
