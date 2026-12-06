@@ -1,0 +1,94 @@
+.beban-page {
+    padding: 30px;
+}
+
+/* HEADER */
+.beban-topbar {
+    max-width: 950px;
+    margin: 0 auto 25px;
+}
+
+.beban-heading h2 {
+    color: #183D2B;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.beban-heading p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* CARD */
+.beban-card {
+    background: #FFFFFF;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.beban-card-header {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #E5E5E5;
+}
+
+.beban-card-header h3 {
+    color: #183D2B;
+    font-size: 18px;
+}
+
+/* FORM */
+.beban-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.beban-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.beban-form label {
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.beban-form input,
+.beban-form select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #D5D5D5;
+    border-radius: 7px;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.beban-form input:focus,
+.beban-form select:focus {
+    border-color: #183D2B;
+}
+
+/* BUTTON */
+.beban-add-button {
+    background: #183D2B;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.beban-add-button:hover {
+    background: #28563E;
+}

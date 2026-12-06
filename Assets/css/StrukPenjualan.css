@@ -1,0 +1,213 @@
+.struk-page {
+    padding: 30px 20px;
+}
+
+.struk-notifikasi {
+    max-width: 650px;
+    margin: 0 auto 20px;
+    padding: 15px 20px;
+    background: #E5F4E9;
+    color: #183D2B;
+    border: 1px solid #A8D5B5;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.struk-card {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 35px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.struk-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.struk-header h2 {
+    color: #183D2B;
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+.struk-header p {
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin: 5px 0 20px;
+}
+
+.struk-header h3 {
+    font-size: 16px;
+}
+
+.struk-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.struk-info div,
+.struk-metode {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.struk-info span,
+.struk-metode span {
+    color: #666;
+    font-size: 14px;
+}
+
+.struk-info strong,
+.struk-metode strong {
+    font-size: 14px;
+    text-align: right;
+}
+
+.struk-garis {
+    border-top: 1px dashed #aaa;
+    margin: 22px 0;
+}
+
+.struk-card h4 {
+    margin-bottom: 15px;
+    color: #183D2B;
+}
+
+.struk-barang {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.struk-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.struk-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.struk-item-info strong,
+.struk-item > strong {
+    font-size: 14px;
+}
+
+.struk-item-info small {
+    color: #666;
+    font-size: 12px;
+}
+
+.struk-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    font-weight: bold;
+}
+
+.struk-total strong {
+    color: #183D2B;
+    font-size: 20px;
+}
+
+.struk-metode {
+    margin-top: 18px;
+}
+
+.struk-footer {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px dashed #aaa;
+}
+
+.struk-footer h4 {
+    margin-bottom: 8px;
+}
+
+.struk-footer p {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.struk-footer small {
+    color: #777;
+}
+
+.struk-tombol {
+    max-width: 650px;
+    margin: 20px auto;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.struk-tombol button,
+.struk-tombol a {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 7px;
+    background: #183D2B;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.struk-tombol a {
+    background: #777;
+}
+
+@media print {
+    body {
+        background: white !important;
+    }
+
+    .struk-page {
+        padding: 0;
+    }
+
+    .struk-notifikasi,
+    .struk-tombol,
+    .campora-wrapper > header,
+    footer {
+        display: none !important;
+    }
+
+    .struk-card {
+        max-width: 100%;
+        box-shadow: none;
+        border-radius: 0;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .struk-page {
+        padding: 15px 10px;
+    }
+
+    .struk-card {
+        padding: 20px;
+    }
+
+    .struk-tombol {
+        flex-direction: column;
+    }
+
+    .struk-tombol button,
+    .struk-tombol a {
+        text-align: center;
+    }
+}

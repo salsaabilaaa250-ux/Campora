@@ -1,8 +1,3 @@
-
-/* ========================================
-   HALAMAN LAPORAN KEUANGAN CAMPORA
-======================================== */
-
 .laporan-page {
     padding: 5px 10px 25px;
     color: #252824;
@@ -40,10 +35,6 @@
     line-height: 1.7;
     margin: 0;
 }
-
-/* ========================================
-   KARTU DAFTAR LAPORAN
-======================================== */
 
 .laporan-grid {
     display: grid;
@@ -106,10 +97,7 @@
     font-weight: 700;
 }
 
-/* ========================================
-   DETAIL LAPORAN
-======================================== */
-
+/* detail laporan */
 .laporan-back {
     display: inline-block;
     color: #A17B43;
@@ -160,10 +148,7 @@
     line-height: 1.7;
 }
 
-/* ========================================
-   TABEL LAPORAN KEUANGAN
-======================================== */
-
+/* Tabel laporan keuangan */
 .tabel-laporan {
     width: 100%;
     border-collapse: collapse;
@@ -201,10 +186,7 @@
     border-bottom: none;
 }
 
-/* ========================================
-   LABA KOTOR DAN LABA BERSIH
-======================================== */
-
+/* laba rugi */
 /* Baris laba kotor */
 .tabel-laporan tr:has(th) th {
     background: #E9E4D8;
@@ -232,9 +214,7 @@
     font-weight: 800;
 }
 
-/* ========================================
-   RESPONSIVE
-======================================== */
+/* penyesuaian device  */
 
 @media (max-width: 768px) {
 

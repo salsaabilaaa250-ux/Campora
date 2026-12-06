@@ -1,15 +1,9 @@
-
-/* ==============================
-   HALAMAN BEBAN CAMPORA
-============================== */
-
 .beban-container {
     width: 100%;
     padding: 25px;
     color: #26352b;
+    box-sizing: border-box;
 }
-
-/* HEADER */
 
 .beban-header {
     display: flex;
@@ -53,14 +47,13 @@
     background: #705d40;
 }
 
-/* CARD FORM */
-
 .beban-card {
     padding: 25px;
     background: #fff;
     border: 1px solid #e3dfd5;
     border-radius: 10px;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    box-sizing: border-box;
 }
 
 .beban-card-header {
@@ -81,11 +74,9 @@
     font-size: 13px;
 }
 
-/* FORM GRID */
-
 .beban-form-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
 }
 
@@ -93,6 +84,7 @@
     display: flex;
     flex-direction: column;
     gap: 9px;
+    min-width: 0;
 }
 
 .beban-form-group label {
@@ -131,8 +123,6 @@
     grid-column: 1 / -1;
 }
 
-/* BUTTON FORM */
-
 .beban-form-actions {
     display: flex;
     justify-content: flex-end;
@@ -142,10 +132,15 @@
 
 .btn-reset-beban,
 .btn-simpan-beban {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     padding: 12px 22px;
     border: none;
     border-radius: 6px;
     font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
     cursor: pointer;
     transition: 0.3s;
 }
@@ -168,8 +163,6 @@
     background: #28563d;
 }
 
-/* MODAL TAMBAH AKUN */
-
 .modal-beban {
     display: none;
     position: fixed;
@@ -188,6 +181,7 @@
     background: #fff;
     border-radius: 10px;
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
 }
 
 .modal-beban-header {
@@ -219,7 +213,7 @@
     font-size: 12px;
 }
 
-/* PESAN */
+/* NOTIFIKASI */
 
 .pesan-beban {
     margin-bottom: 20px;
@@ -238,49 +232,11 @@
     color: #a3342b;
 }
 
-/* RESPONSIVE */
-
-@media (max-width: 768px) {
-
-    .beban-container {
-        padding: 15px;
-    }
-
-    .beban-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .beban-header h2 {
-        font-size: 23px;
-    }
-
-    .beban-form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .beban-form-group.full-width {
-        grid-column: auto;
-    }
-
-    .beban-form-actions {
-        flex-direction: column;
-    }
-
-    .btn-reset-beban,
-    .btn-simpan-beban {
-        width: 100%;
-    }
-
-}
-
-
-/* ==============================
-   TABEL RIWAYAT BEBAN
-============================== */
-
+/* Tabel Beban */
 .tabel-beban {
+    width: 100%;
     min-width: 750px;
+    border-collapse: collapse;
     font-size: 13px;
 }
 
@@ -315,7 +271,156 @@
     color: #183d2b;
 }
 
+/* tombol edit hapus */
+
+.btn-edit-beban,
+.btn-hapus-beban {
+    display: inline-block;
+    padding: 8px 13px;
+    margin: 2px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-edit-beban {
+    background: #e9e4d8;
+    color: #183d2b;
+}
+
+.btn-edit-beban:hover {
+    background: #d9d2c3;
+}
+
+.btn-hapus-beban {
+    background: #a94438;
+    color: white;
+}
+
+.btn-hapus-beban:hover {
+    background: #843329;
+}
+
+/* halaman edit */
+
+.beban-container .beban-card {
+    background: #fff;
+    border: 1px solid #e3dfd5;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.beban-container .beban-card-header {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e9e5dc;
+}
+
+.beban-container .beban-card-header h3 {
+    color: #183d2b;
+    font-size: 21px;
+    margin: 0 0 8px;
+}
+
+.beban-container .beban-card-header p {
+    color: #888;
+    font-size: 13px;
+    margin: 0;
+}
+
+.beban-container .beban-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.beban-container .beban-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.beban-container .beban-form-group input,
+.beban-container .beban-form-group select,
+.beban-container .beban-form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #ddd8cc;
+    border-radius: 6px;
+    background: #faf9f6;
+    color: #333;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.beban-container .beban-form-group input:focus,
+.beban-container .beban-form-group select:focus,
+.beban-container .beban-form-group textarea:focus {
+    outline: none;
+    border-color: #426b50;
+    box-shadow: 0 0 0 2px rgba(66, 107, 80, 0.1);
+}
+
+.beban-container .beban-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.beban-container .btn-reset-beban,
+.beban-container .btn-simpan-beban {
+    min-width: 120px;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+/* penyesuaian device (Resvonship) */
 @media (max-width: 768px) {
+
+    .beban-container {
+        padding: 15px;
+    }
+
+    .beban-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .beban-header h2 {
+        font-size: 23px;
+    }
+
+    .beban-form-grid,
+    .beban-container .beban-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .beban-form-group.full-width,
+    .beban-container .beban-form-group.full-width {
+        grid-column: auto;
+    }
+
+    .beban-form-actions,
+    .beban-container .beban-form-actions {
+        flex-direction: column;
+    }
+
+    .btn-reset-beban,
+    .btn-simpan-beban,
+    .beban-container .btn-reset-beban,
+    .beban-container .btn-simpan-beban {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .beban-card {
+        padding: 18px;
+    }
+
     .tabel-beban {
         min-width: 700px;
     }

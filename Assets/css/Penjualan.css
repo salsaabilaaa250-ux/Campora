@@ -1,27 +1,31 @@
 .penjualan-page {
     width: 100%;
-    padding: 5px;
+    padding: 20px;
     color: #252824;
+    box-sizing: border-box;
 }
 
 .penjualan-page h2 {
     font-size: 26px;
     color: #183D2B;
     margin-bottom: 25px;
+    font-weight: 700;
 }
 
 .penjualan-card {
     width: 100%;
     background-color: white;
-    padding: 25px;
-    border-radius: 10px;
+    padding: 30px;
+    border-radius: 12px;
     border: 1px solid #E2E2E2;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
 }
 
 .penjualan-card h3 {
-    font-size: 18px;
+    font-size: 20px;
     color: #183D2B;
+    margin-top: 0;
     margin-bottom: 20px;
 }
 
@@ -59,6 +63,234 @@
     text-align: center;
 }
 
-.penjualan-table tbody tr:hover {
+.penjualan-table tbody tr:hover td {
     background-color: #F7F7F4;
+}
+
+/* HEADER DAN TOMBOL PENJUALAN */
+.penjualan-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.penjualan-header h2 {
+    margin-bottom: 0;
+}
+
+.btn-tambah-penjualan {
+    display: inline-block;
+    background-color: #183D2B;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-tambah-penjualan:hover {
+    background-color: #28583D;
+    color: white;
+}
+
+/* TOMBOL AKSI TABEL */
+.btn-aksi {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 2px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-detail {
+    background-color: #E8EFEA;
+    color: #183D2B;
+}
+
+.btn-edit {
+    background-color: #F5E9D5;
+    color: #805A20;
+}
+
+.btn-hapus {
+    background-color: #F8E2DF;
+    color: #A33329;
+}
+
+.btn-detail:hover,
+.btn-edit:hover,
+.btn-hapus:hover {
+    filter: brightness(0.95);
+}
+
+/* INFORMASI TRANSAKSI */
+
+.penjualan-card p {
+    margin: 8px 0;
+    color: #555;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* FORM PENJUALAN */
+
+.penjualan-card form {
+    margin-top: 22px;
+}
+
+.penjualan-card .form-group {
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.penjualan-card label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #183D2B;
+    margin-bottom: 9px;
+}
+
+.penjualan-card input,
+.penjualan-card select {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 13px;
+    border: 1px solid #D5D9D5;
+    border-radius: 7px;
+    font-size: 14px;
+    background-color: #fff;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.penjualan-card input:focus,
+.penjualan-card select:focus {
+    border-color: #183D2B;
+    box-shadow: 0 0 0 2px rgba(24, 61, 43, 0.1);
+}
+
+/* ITEM BARANG EDIT */
+.item-penjualan-edit {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(120px, 1fr) auto;
+    align-items: end;
+    gap: 18px;
+    padding: 22px;
+    margin-bottom: 16px;
+    background-color: #F7F8F5;
+    border: 1px solid #E2E7E1;
+    border-radius: 10px;
+}
+
+.item-penjualan-edit .form-group {
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+.item-penjualan-edit button {
+    height: 46px;
+    padding: 0 18px;
+    margin: 0 0 1px;
+    white-space: nowrap;
+    background-color: #F8E2DF;
+    color: #A33329;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.item-penjualan-edit button:hover {
+    background-color: #F5D5D0;
+}
+
+/*TOMBOL TAMBAH BARANG*/
+.penjualan-card form > button[type="button"] {
+    display: inline-block;
+    padding: 12px 18px;
+    margin-top: 5px;
+    margin-bottom: 22px;
+    background-color: #E8EFEA;
+    color: #183D2B;
+    border: 1px solid #C8D8CC;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.penjualan-card form > button[type="button"]:hover {
+    background-color: #D8E6DC;
+}
+
+/* TOMBOL SIMPAN DAN BATAL */
+.penjualan-card form button[type="submit"] {
+    background-color: #183D2B;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.penjualan-card form button[type="submit"]:hover {
+    background-color: #28583D;
+}
+
+.penjualan-card form a {
+    display: inline-block;
+    padding: 12px 22px;
+    color: #555;
+    text-decoration: none;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    margin-left: 7px;
+    font-size: 14px;
+}
+
+.penjualan-card form a:hover {
+    background-color: #F5F5F5;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+    .penjualan-page {
+        padding: 10px;
+    }
+
+    .penjualan-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .penjualan-card {
+        padding: 18px;
+    }
+
+    .item-penjualan-edit {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .item-penjualan-edit button {
+        width: fit-content;
+    }
+
+    .penjualan-table {
+        min-width: 750px;
+    }
 }

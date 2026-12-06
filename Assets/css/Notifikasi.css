@@ -1,0 +1,27 @@
+.notifikasi {
+    padding: 15px 20px;
+    margin: 20px 30px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.notifikasi.berhasil {
+    background: #E5F4E9;
+    color: #183D2B;
+    border: 1px solid #A8D5B5;
+}
+
+.notifikasi.gagal {
+    background: #FCE8E8;
+    color: #A52A2A;
+    border: 1px solid #E8B0B0;
+}
+
+.notifikasi span {
+    font-size: 20px;
+    font-weight: bold;
+}

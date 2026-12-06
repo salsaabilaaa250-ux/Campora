@@ -1,0 +1,97 @@
+.tambah-pembelian-page {
+    padding: 25px;
+}
+
+.form-pembelian-section {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 22px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.form-pembelian-section h3 {
+    color: #183D2B;
+    margin-bottom: 20px;
+}
+
+.daftar-barang-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #252824;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5d5d5;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.barang-row {
+    border: 1px solid #deded5;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.btn-tambah-pembelian,
+.btn-hapus-barang {
+    display: inline-block;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-tambah-pembelian {
+    background: #183D2B;
+    color: white;
+}
+
+.btn-hapus-barang {
+    background: #8b3b30;
+    color: white;
+}
+
+.tombol-pembelian {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 700px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tambah-pembelian-page {
+        padding: 12px;
+    }
+
+}

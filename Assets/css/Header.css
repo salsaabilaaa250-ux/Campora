@@ -17,18 +17,6 @@
     letter-spacing: 1.2px;
 }
 
-.top-header-right {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-}
-
-.top-divider {
-    color: #85765B;
-}
-
-/* HEADER UTAMA */
-
 .main-header {
     width: 100%;
     min-height: 88px;
@@ -101,11 +89,15 @@
     background: #C5A878;
 }
 
+/* IKON PROFIL */
+
 .header-actions a {
     color: #F3EBDD;
     font-size: 28px;
     text-decoration: none;
 }
+
+/* RESPONSIVE */
 
 @media (max-width: 1000px) {
 
@@ -129,11 +121,6 @@
         text-align: center;
     }
 
-    .top-header-right {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
     .main-header {
         padding: 18px 5%;
     }
@@ -145,4 +132,5 @@
     .main-navigation a {
         font-size: 11px;
     }
+
 }

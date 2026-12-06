@@ -149,3 +149,15 @@
 .akun-table tbody tr:hover {
     background-color: #F5F3EC;
 }
+
+/* TOTAL AKUN */
+.akun-table tfoot {
+    background: #183D2B;
+    color: white;
+}
+
+.akun-table tfoot th {
+    padding: 16px;
+    text-align: left;
+    border-top: 2px solid #D5C49A;
+}
