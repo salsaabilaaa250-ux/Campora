@@ -53,6 +53,7 @@ function simpanPenjualan($conn, $data) {
 
         $totalPenjualan = 0;
         $totalJumlah = 0;
+        $totalHPP = 0;
 
         // Simpan detail dan kurangi stok
         foreach ($data['ID_Barang'] as $i => $idBarang) {
@@ -63,7 +64,7 @@ function simpanPenjualan($conn, $data) {
                 throw new Exception("Data barang atau jumlah tidak valid.");
             }
 
-            // Ambil harga dan stok barang
+            // Ambil harga jual dan stok barang
             $stmt = mysqli_prepare($conn, "
                 SELECT Harga_Jual, Stock
                 FROM barang
@@ -86,8 +87,40 @@ function simpanPenjualan($conn, $data) {
                 throw new Exception("Stok barang tidak mencukupi.");
             }
 
+            // Menghitung rata-rata harga perolehan barang
+            $stmt = mysqli_prepare($conn, "
+                SELECT
+                    COALESCE(
+                        SUM(dp.Harga * dp.Jumlah) /
+                        NULLIF(SUM(dp.Jumlah), 0),
+                        0
+                    ) AS Harga_RataRata
+                FROM detail_pembelian dp
+                JOIN pembelian p
+                    ON dp.ID_Pembelian = p.ID_Pembelian
+                WHERE dp.ID_Barang = ?
+                AND p.Status_Pembelian = 'Diterima'
+            ");
+
+            mysqli_stmt_bind_param($stmt, "i", $idBarang);
+            mysqli_stmt_execute($stmt);
+
+            $resultHPP = mysqli_stmt_get_result($stmt);
+            $dataHPP = mysqli_fetch_assoc($resultHPP);
+            mysqli_stmt_close($stmt);
+
+            $hargaPerolehan = (float) $dataHPP['Harga_RataRata'];
+
+            if ($hargaPerolehan <= 0) {
+                throw new Exception(
+                    "Harga perolehan barang belum tersedia dalam riwayat pembelian."
+                );
+            }
+
             $harga = (float) $barang['Harga_Jual'];
             $subtotal = $harga * $jumlah;
+
+            $totalHPP += $hargaPerolehan * $jumlah;
 
             // Simpan detail penjualan
             $stmt = mysqli_prepare($conn, "
@@ -156,7 +189,9 @@ function simpanPenjualan($conn, $data) {
 
         // Ambil ID akun Kas atau Bank/QRIS
         $stmt = mysqli_prepare($conn, "
-            SELECT ID_Akun FROM akun WHERE Kode_Akun = ?
+            SELECT ID_Akun
+            FROM akun
+            WHERE Kode_Akun = ?
         ");
 
         mysqli_stmt_bind_param($stmt, "s", $kodeAkunDebit);
@@ -170,7 +205,9 @@ function simpanPenjualan($conn, $data) {
         $kodeAkunKredit = '401';
 
         $stmt = mysqli_prepare($conn, "
-            SELECT ID_Akun FROM akun WHERE Kode_Akun = ?
+            SELECT ID_Akun
+            FROM akun
+            WHERE Kode_Akun = ?
         ");
 
         mysqli_stmt_bind_param($stmt, "s", $kodeAkunKredit);
@@ -243,6 +280,97 @@ function simpanPenjualan($conn, $data) {
             $tanggal,
             $totalPenjualan,
             $keterangan,
+            $nomorFaktur
+        );
+
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
+
+        // Ambil akun HPP dan Persediaan
+        $stmt = mysqli_prepare($conn, "
+            SELECT ID_Akun, Kode_Akun
+            FROM akun
+            WHERE Kode_Akun IN ('501', '103')
+        ");
+
+        mysqli_stmt_execute($stmt);
+        $resultAkunHPP = mysqli_stmt_get_result($stmt);
+
+        $idAkunHPP = 0;
+        $idAkunPersediaan = 0;
+
+        while ($akun = mysqli_fetch_assoc($resultAkunHPP)) {
+            if ($akun['Kode_Akun'] == '501') {
+                $idAkunHPP = (int) $akun['ID_Akun'];
+            }
+
+            if ($akun['Kode_Akun'] == '103') {
+                $idAkunPersediaan = (int) $akun['ID_Akun'];
+            }
+        }
+
+        mysqli_stmt_close($stmt);
+
+        if (!$idAkunHPP || !$idAkunPersediaan) {
+            throw new Exception("Akun HPP atau Persediaan belum tersedia.");
+        }
+
+        $keteranganHPP = "Pengakuan HPP penjualan";
+
+        // Jurnal debit: Harga Pokok Penjualan
+        $stmt = mysqli_prepare($conn, "
+            INSERT INTO jurnal_umum
+            (
+                ID_Akun,
+                ID_Pembayaran,
+                ID_Penerimaan,
+                Tanggal_Jurnal,
+                Debit,
+                Kredit,
+                Keterangan,
+                Reff_Transaksi
+            )
+            VALUES (?, NULL, ?, ?, ?, 0, ?, ?)
+        ");
+
+        mysqli_stmt_bind_param(
+            $stmt,
+            "iisdss",
+            $idAkunHPP,
+            $idPenerimaan,
+            $tanggal,
+            $totalHPP,
+            $keteranganHPP,
+            $nomorFaktur
+        );
+
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
+
+        // Jurnal kredit: Persediaan Barang Dagang
+        $stmt = mysqli_prepare($conn, "
+            INSERT INTO jurnal_umum
+            (
+                ID_Akun,
+                ID_Pembayaran,
+                ID_Penerimaan,
+                Tanggal_Jurnal,
+                Debit,
+                Kredit,
+                Keterangan,
+                Reff_Transaksi
+            )
+            VALUES (?, NULL, ?, ?, 0, ?, ?, ?)
+        ");
+
+        mysqli_stmt_bind_param(
+            $stmt,
+            "iisdss",
+            $idAkunPersediaan,
+            $idPenerimaan,
+            $tanggal,
+            $totalHPP,
+            $keteranganHPP,
             $nomorFaktur
         );
 
