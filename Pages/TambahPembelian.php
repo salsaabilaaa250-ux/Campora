@@ -97,6 +97,16 @@ if (isset($_POST['simpan_pembelian'])) {
                     >
                 </div>
 
+                <div class="form-group">
+                    <label>Metode Pembayaran</label>
+
+                    <select name="Metode_Pembayaran" required>
+                        <option value="">Pilih Metode Pembayaran</option>
+                        <option value="Cash">Cash</option>
+                        <option value="QRIS">QRIS</option>
+                    </select>
+                </div>
+
             </div>
 
         </div>
