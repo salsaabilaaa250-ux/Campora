@@ -1,38 +1,53 @@
+
+/* ========================================
+   HALAMAN LAPORAN KEUANGAN CAMPORA
+======================================== */
+
 .laporan-page {
-    padding: 5px 10px 10px 10px;
+    padding: 5px 10px 25px;
     color: #252824;
     min-height: 500px;
 }
 
-.laporan-heading {
+/* HEADER LAPORAN */
+
+.laporan-heading,
+.laporan-detail-heading {
     margin-bottom: 30px;
 }
 
 .laporan-label {
+    display: inline-block;
     color: #A17B43;
     font-size: 11px;
-    font-weight: bold;
+    font-weight: 700;
     letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
 .laporan-heading h2,
 .laporan-detail-heading h2 {
     font-size: 28px;
     color: #183D2B;
-    margin: 8px 0;
+    margin: 9px 0;
+    font-weight: 700;
 }
 
 .laporan-heading p,
 .laporan-detail-heading p {
     color: #777;
     font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
 }
 
-/* KARTU LAPORAN */
+/* ========================================
+   KARTU DAFTAR LAPORAN
+======================================== */
 
 .laporan-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
 }
 
@@ -43,17 +58,17 @@
     padding: 25px;
     background: #fff;
     border: 1px solid #e5e1d8;
-    border-radius: 12px;
+    border-radius: 14px;
     text-decoration: none;
     color: inherit;
-    transition: 0.25s ease;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+    transition: all 0.25s ease;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
 }
 
 .laporan-card:hover {
     transform: translateY(-4px);
     border-color: #A17B43;
-    box-shadow: 0 7px 20px rgba(0,0,0,0.08);
+    box-shadow: 0 8px 22px rgba(24, 61, 43, 0.10);
 }
 
 .laporan-icon {
@@ -61,11 +76,15 @@
     height: 55px;
     min-width: 55px;
     background: #E9E4D8;
-    border-radius: 11px;
+    border-radius: 12px;
     display: flex;
     justify-content: center;
     align-items: center;
     font-size: 26px;
+}
+
+.laporan-card-content {
+    flex: 1;
 }
 
 .laporan-card-content h3 {
@@ -78,28 +97,27 @@
     font-size: 12px;
     line-height: 1.7;
     color: #888;
-    margin-bottom: 15px;
+    margin: 0 0 15px;
 }
 
 .laporan-link {
     color: #A17B43;
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 700;
 }
 
-/* DETAIL LAPORAN */
-
-.laporan-detail-heading {
-    margin-bottom: 25px;
-}
+/* ========================================
+   DETAIL LAPORAN
+======================================== */
 
 .laporan-back {
     display: inline-block;
     color: #A17B43;
     text-decoration: none;
     font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 25px;
+    font-weight: 700;
+    margin-bottom: 22px;
+    transition: 0.2s;
 }
 
 .laporan-back:hover {
@@ -108,33 +126,209 @@
 
 .laporan-detail-container {
     background: #fff;
-    padding: 25px;
+    padding: 30px;
     border: 1px solid #e5e1d8;
-    border-radius: 12px;
+    border-radius: 14px;
     min-height: 250px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
 }
 
 .laporan-detail-container h3 {
     color: #183D2B;
-    margin-bottom: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 25px 0 12px;
+}
+
+.laporan-detail-container h3:first-child {
+    margin-top: 0;
+}
+
+.laporan-detail-container h4 {
+    color: #183D2B;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 28px 0 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e9e4d8;
 }
 
 .laporan-detail-container p {
-    color: #888;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ========================================
+   TABEL LAPORAN KEUANGAN
+======================================== */
+
+.tabel-laporan {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 22px;
     font-size: 13px;
 }
 
+.tabel-laporan tr {
+    border-bottom: 1px solid #eeeae2;
+}
+
+.tabel-laporan td,
+.tabel-laporan th {
+    padding: 13px 15px;
+    text-align: left;
+}
+
+.tabel-laporan td:last-child,
+.tabel-laporan th:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.tabel-laporan td {
+    color: #555;
+}
+
+.tabel-laporan th {
+    color: #183D2B;
+    background: #f5f3ed;
+    font-weight: 700;
+}
+
+.tabel-laporan tr:last-child {
+    border-bottom: none;
+}
+
+/* ========================================
+   LABA KOTOR DAN LABA BERSIH
+======================================== */
+
+/* Baris laba kotor */
+.tabel-laporan tr:has(th) th {
+    background: #E9E4D8;
+    color: #183D2B;
+    font-weight: 700;
+}
+
+/* Tampilan hasil laba/rugi */
+.laporan-detail-container > h3:has(+ h2) {
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 2px solid #e5e1d8;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+}
+
+.laporan-detail-container > h2 {
+    display: inline-block;
+    color: #183D2B;
+    background: #E9E4D8;
+    padding: 16px 22px;
+    border-radius: 10px;
+    font-size: 28px;
+    margin: 5px 0 10px;
+    font-weight: 800;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
 @media (max-width: 768px) {
+
     .laporan-page {
-        padding: 18px;
+        padding: 15px;
     }
 
     .laporan-grid {
         grid-template-columns: 1fr;
+        gap: 14px;
     }
 
     .laporan-heading h2,
     .laporan-detail-heading h2 {
         font-size: 23px;
     }
+
+    .laporan-detail-container {
+        padding: 18px;
+        overflow-x: auto;
+    }
+
+    .tabel-laporan {
+        font-size: 12px;
+    }
+
+    .tabel-laporan td,
+    .tabel-laporan th {
+        padding: 11px 9px;
+    }
+
+    .laporan-detail-container > h2 {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .laporan-card {
+        padding: 18px;
+        gap: 13px;
+    }
+
+    .laporan-icon {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        font-size: 22px;
+    }
+
+    .laporan-card-content h3 {
+        font-size: 15px;
+    }
+}
+
+.modal-awal-form {
+    background: #F5F1E8;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0 30px;
+    border: 1px solid #D8CEBC;
+}
+
+.modal-awal-form h4 {
+    color: #183D2B;
+    margin-bottom: 8px;
+}
+
+.modal-awal-form p {
+    margin-bottom: 15px;
+}
+
+.modal-awal-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-awal-form input {
+    padding: 11px;
+    border: 1px solid #C8BDAA;
+    border-radius: 7px;
+}
+
+.modal-awal-form button {
+    background: #183D2B;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.modal-awal-form button:hover {
+    background: #A17B43;
 }
