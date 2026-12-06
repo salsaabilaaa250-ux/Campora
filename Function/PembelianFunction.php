@@ -82,9 +82,14 @@ function simpanPembelian($conn, $data, $files) {
         $idSupplier = (int) $data['ID_Supplier'];
         $nomorFaktur = trim($data['Nomor_Faktur']);
         $tanggal = $data['Tanggal_Pembelian'];
+        $metodePembayaran = $data['Metode_Pembayaran'];
 
         if ($idSupplier <= 0 || $nomorFaktur == '' || $tanggal == '') {
             throw new Exception("Informasi pembelian belum lengkap.");
+        }
+
+        if (!in_array($metodePembayaran, ['Cash', 'QRIS'])) {
+            throw new Exception("Metode pembayaran tidak valid.");
         }
 
         if (
@@ -116,6 +121,10 @@ function simpanPembelian($conn, $data, $files) {
         $idPembelian = mysqli_insert_id($conn);
 
         mysqli_stmt_close($stmt);
+
+
+        // Menyiapkan total pembelian
+        $totalPembelian = 0;
 
 
         // Memproses setiap barang
@@ -288,6 +297,8 @@ function simpanPembelian($conn, $data, $files) {
             // Menghitung subtotal pembelian
             $subtotal = $harga * $jumlah;
 
+            $totalPembelian += $subtotal;
+
 
             // Menyimpan detail pembelian
             $stmt = mysqli_prepare($conn, "
@@ -332,7 +343,164 @@ function simpanPembelian($conn, $data, $files) {
         }
 
 
-        // Menyelesaikan transaksi
+        // ==========================================
+        // 4. MENYIMPAN PEMBAYARAN PEMBELIAN
+        // ==========================================
+
+        $stmt = mysqli_prepare($conn, "
+            INSERT INTO pembayaran
+            (
+                ID_Pembelian,
+                ID_Beban,
+                Tanggal_Pembayaran,
+                Jumlah_Pembayaran,
+                Metode_Pembayaran,
+                Status_Pembayaran
+            )
+            VALUES (?, NULL, ?, ?, ?, 'Lunas')
+        ");
+
+        mysqli_stmt_bind_param(
+            $stmt,
+            "isds",
+            $idPembelian,
+            $tanggal,
+            $totalPembelian,
+            $metodePembayaran
+        );
+
+        mysqli_stmt_execute($stmt);
+
+        $idPembayaran = mysqli_insert_id($conn);
+
+        mysqli_stmt_close($stmt);
+
+
+        // ==========================================
+        // 5. MENENTUKAN AKUN AKUNTANSI
+        // ==========================================
+
+        // Akun 103 = Persediaan Barang Dagang
+        $kodeAkunDebit = '103';
+
+        // Cash menggunakan akun 101
+        // QRIS menggunakan akun 102
+        $kodeAkunKredit = ($metodePembayaran == 'Cash') ? '101' : '102';
+
+
+        // Mengambil ID akun persediaan
+        $stmt = mysqli_prepare($conn, "
+            SELECT ID_Akun
+            FROM akun
+            WHERE Kode_Akun = ?
+        ");
+
+        mysqli_stmt_bind_param($stmt, "s", $kodeAkunDebit);
+        mysqli_stmt_execute($stmt);
+
+        $result = mysqli_stmt_get_result($stmt);
+        $akunDebit = mysqli_fetch_assoc($result);
+
+        mysqli_stmt_close($stmt);
+
+
+        // Mengambil ID akun kas atau bank/QRIS
+        $stmt = mysqli_prepare($conn, "
+            SELECT ID_Akun
+            FROM akun
+            WHERE Kode_Akun = ?
+        ");
+
+        mysqli_stmt_bind_param($stmt, "s", $kodeAkunKredit);
+        mysqli_stmt_execute($stmt);
+
+        $result = mysqli_stmt_get_result($stmt);
+        $akunKredit = mysqli_fetch_assoc($result);
+
+        mysqli_stmt_close($stmt);
+
+
+        if (!$akunDebit || !$akunKredit) {
+            throw new Exception("Akun persediaan atau akun pembayaran tidak ditemukan.");
+        }
+
+
+        // ==========================================
+        // 6. MENCATAT JURNAL PEMBELIAN
+        // ==========================================
+
+        $keteranganDebit = "Pembelian persediaan barang dagang";
+        $keteranganKredit = "Pembayaran pembelian melalui " . $metodePembayaran;
+
+
+        // JURNAL DEBIT: PERSEDIAAN BARANG DAGANG
+        $stmt = mysqli_prepare($conn, "
+            INSERT INTO jurnal_umum
+            (
+                ID_Akun,
+                ID_Pembayaran,
+                ID_Penerimaan,
+                Tanggal_Jurnal,
+                Debit,
+                Kredit,
+                Keterangan,
+                Reff_Transaksi
+            )
+            VALUES (?, ?, NULL, ?, ?, 0, ?, ?)
+        ");
+
+        mysqli_stmt_bind_param(
+            $stmt,
+            "iisdss",
+            $akunDebit['ID_Akun'],
+            $idPembayaran,
+            $tanggal,
+            $totalPembelian,
+            $keteranganDebit,
+            $nomorFaktur
+        );
+
+        mysqli_stmt_execute($stmt);
+
+        mysqli_stmt_close($stmt);
+
+
+        // JURNAL KREDIT: KAS ATAU BANK/QRIS
+        $stmt = mysqli_prepare($conn, "
+            INSERT INTO jurnal_umum
+            (
+                ID_Akun,
+                ID_Pembayaran,
+                ID_Penerimaan,
+                Tanggal_Jurnal,
+                Debit,
+                Kredit,
+                Keterangan,
+                Reff_Transaksi
+            )
+            VALUES (?, ?, NULL, ?, 0, ?, ?, ?)
+        ");
+
+        mysqli_stmt_bind_param(
+            $stmt,
+            "iisdss",
+            $akunKredit['ID_Akun'],
+            $idPembayaran,
+            $tanggal,
+            $totalPembelian,
+            $keteranganKredit,
+            $nomorFaktur
+        );
+
+        mysqli_stmt_execute($stmt);
+
+        mysqli_stmt_close($stmt);
+
+
+        // ==========================================
+        // 7. MENYELESAIKAN TRANSAKSI
+        // ==========================================
+
         mysqli_commit($conn);
 
         return $idPembelian;
@@ -359,3 +527,4 @@ function simpanPembelian($conn, $data, $files) {
 
 }
 
+?>
