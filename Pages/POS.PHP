@@ -1,7 +1,9 @@
+
 <?php
 require_once __DIR__ . '/../Koneksi.php';
 
 // Mengambil data barang beserta kategori
+// Hanya menampilkan barang yang stoknya masih tersedia
 $queryBarang = mysqli_query($conn, "
     SELECT
         b.ID_Barang,
@@ -15,6 +17,7 @@ $queryBarang = mysqli_query($conn, "
     FROM barang b
     LEFT JOIN kategori_barang k
         ON b.ID_Kategori = k.ID_Kategori
+    WHERE b.Stock > 0
     ORDER BY b.Nama_Barang ASC
 ");
 
@@ -133,17 +136,13 @@ while ($barang = mysqli_fetch_assoc($queryBarang)) {
                                 Stok <?= $barang['stok'] ?>
                             </span>
 
-                            <?php if ($barang['stok'] <= 0) : ?>
-                                <small style="color:red;">Stok Habis</small>
-                            <?php endif; ?>
-
                         </div>
 
                     <?php endforeach; ?>
 
                 <?php else : ?>
 
-                    <p>Belum ada barang di persediaan.</p>
+                    <p>Belum ada barang dengan stok tersedia.</p>
 
                 <?php endif; ?>
 
@@ -269,12 +268,9 @@ while ($barang = mysqli_fetch_assoc($queryBarang)) {
 
                 <h3>QRIS SIMULASI</h3>
 
-                <p>
-                    
-                </p>
+                <p></p>
 
                 <strong id="totalQRIS">Rp 0</strong>
-
 
             </div>
 
@@ -293,142 +289,8 @@ while ($barang = mysqli_fetch_assoc($queryBarang)) {
 
 </div>
 
-<style>
-.payment-modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.6);
-    z-index: 9999;
-    justify-content: center;
-    align-items: center;
-    padding: 15px;
-}
-
-.payment-box {
-    background: #fff;
-    color: #252824;
-    width: 100%;
-    max-width: 430px;
-    padding: 25px;
-    border-radius: 14px;
-    max-height: 90vh;
-    overflow-y: auto;
-}
-
-.payment-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-.payment-header button {
-    border: none;
-    background: none;
-    font-size: 28px;
-    cursor: pointer;
-}
-
-.payment-total {
-    background: #E9E4D8;
-    padding: 18px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-}
-
-.payment-total span,
-.payment-change span {
-    color: #555;
-    font-size: 14px;
-}
-
-.payment-total h2 {
-    margin-top: 8px;
-    color: #183D2B;
-}
-
-.payment-box label {
-    display: block;
-    margin: 15px 0 8px;
-    font-weight: bold;
-}
-
-.payment-box input,
-.payment-box select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 7px;
-    font-size: 14px;
-}
-
-.payment-change {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 15px;
-    padding: 12px;
-    background: #E9E4D8;
-    border-radius: 8px;
-}
-
-.payment-change strong {
-    color: #183D2B;
-}
-
-.qris-simulation {
-    text-align: center;
-    padding: 25px 15px;
-    margin-top: 15px;
-    background: #E9E4D8;
-    border-radius: 10px;
-}
-
-.qris-icon {
-    font-size: 85px;
-    line-height: 1.2;
-    color: #183D2B;
-}
-
-.qris-simulation h3 {
-    margin: 10px 0;
-    color: #183D2B;
-}
-
-.qris-simulation p {
-    font-size: 13px;
-    margin: 10px 0;
-}
-
-.qris-simulation strong {
-    display: block;
-    font-size: 22px;
-    margin: 15px 0;
-}
-
-.qris-simulation small {
-    color: #666;
-}
-
-.payment-confirm-button {
-    width: 100%;
-    padding: 13px;
-    margin-top: 22px;
-    background: #183D2B;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.payment-confirm-button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-</style>
-
 <script>
+
 // Data barang diambil dari database
 const daftarBarang = <?= json_encode(
     $daftarBarang,
@@ -526,7 +388,6 @@ function escapeHTML(teks) {
             '"': '&quot;',
             "'": '&#039;'
         }[karakter];
-
     });
 
 }
@@ -699,11 +560,9 @@ async function konfirmasiPembayaran() {
 
         const response = await fetch("Pages/ProsesPenjualan.php", {
             method: "POST",
-
             headers: {
                 "Content-Type": "application/json"
             },
-
             body: JSON.stringify({
                 ID_Barang: keranjang.map(item => item.id),
                 Jumlah: keranjang.map(item => item.jumlah),
@@ -711,37 +570,32 @@ async function konfirmasiPembayaran() {
             })
         });
 
-        const hasil = await response.json();
+        const teksRespons = await response.text();
 
-        if (!response.ok || hasil.status !== "success") {
-            throw new Error(hasil.pesan || "Transaksi gagal disimpan.");
+        let hasil;
+
+        try {
+            hasil = JSON.parse(teksRespons);
+        } catch (error) {
+            throw new Error("Respons server tidak valid: " + teksRespons);
         }
 
-        const kembalian = uangDiterima - total;
+        if (!response.ok || hasil.status !== "success") {
+            throw new Error(hasil.pesan || "Transaksi gagal.");
+        }
 
-        tutupPembayaran();
+        if (!hasil.id_penjualan) {
+            throw new Error("ID transaksi tidak ditemukan.");
+        }
 
-        alert(
-            "Pembayaran berhasil!\n\n" +
-            "Nomor transaksi: " + hasil.id_penjualan + "\n" +
-            "Metode pembayaran: " + metode +
-            (metode === "Cash"
-                ? "\nKembalian: " + formatRupiah(kembalian)
-                : "\nPembayaran QRIS simulasi berhasil.")
-        );
-
-        keranjang = [];
-
-        tampilkanKeranjang();
-
-        // Muat ulang halaman agar stok terbaru ditampilkan
-        window.location.reload();
+        // Langsung menuju halaman struk setelah transaksi berhasil
+        window.location.href =
+            "index.php?page=struk_penjualan&id=" +
+            encodeURIComponent(hasil.id_penjualan);
 
     } catch (error) {
 
-        alert("Terjadi kesalahan: " + error.message);
-
-    } finally {
+        alert("Pembayaran gagal: " + error.message);
 
         tombol.disabled = false;
         tombol.textContent = "Konfirmasi Pembayaran";
@@ -781,4 +635,5 @@ function filterBarang() {
     });
 
 }
+
 </script>
