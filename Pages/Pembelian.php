@@ -1,4 +1,3 @@
-
 <?php
 
 require_once __DIR__ . '/../Koneksi.php';
@@ -95,7 +94,7 @@ $queryPembelian = getAllPembelian($conn);
                                     Edit
                                 </a>
 
-                                <a href="hapus_pembelian.php?id=<?= $data['ID_Pembelian']; ?>"
+                                <a href="index.php?page=hapus_pembelian&id=<?= $data['ID_Pembelian']; ?>"
                                    class="btn-hapus"
                                    onclick="return confirm('Yakin ingin menghapus transaksi pembelian ini?')">
                                     Hapus

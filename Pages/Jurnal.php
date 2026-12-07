@@ -1,31 +1,15 @@
-
 <?php
 
 require_once __DIR__ . '/../Koneksi.php';
+require_once __DIR__ . '/../Function/JurnalFunction.php';
 
-// Mengambil data jurnal umum beserta nama akun
-$queryJurnal = mysqli_query($conn, "
-    SELECT
-        j.ID_Jurnal,
-        j.Tanggal_Jurnal,
-        a.Nama_Akun,
-        j.Keterangan,
-        j.Reff_Transaksi,
-        j.Debit,
-        j.Kredit
-    FROM jurnal_umum j
-    JOIN akun a
-        ON j.ID_Akun = a.ID_Akun
-    ORDER BY
-        j.Tanggal_Jurnal ASC,
-        j.ID_Jurnal ASC
-");
+// Mengambil seluruh data jurnal
+$queryJurnal = getDataJurnal($conn);
 
 if (!$queryJurnal) {
     die('Gagal mengambil data jurnal: ' . mysqli_error($conn));
 }
 
-// Menghitung total debit dan kredit
 $totalDebit = 0;
 $totalKredit = 0;
 
@@ -34,8 +18,8 @@ $dataJurnal = [];
 while ($row = mysqli_fetch_assoc($queryJurnal)) {
     $dataJurnal[] = $row;
 
-    $totalDebit += $row['Debit'];
-    $totalKredit += $row['Kredit'];
+    $totalDebit += (float) $row['Debit'];
+    $totalKredit += (float) $row['Kredit'];
 }
 
 ?>
@@ -46,7 +30,7 @@ while ($row = mysqli_fetch_assoc($queryJurnal)) {
 
     <div class="jurnal-card">
 
-        <h3>Jurnal</h3>
+        <h3>Daftar Jurnal Transaksi</h3>
 
         <div class="jurnal-table-wrapper">
 
@@ -74,35 +58,33 @@ while ($row = mysqli_fetch_assoc($queryJurnal)) {
                         <?php foreach ($dataJurnal as $jurnal): ?>
 
                             <tr>
-
                                 <td>
                                     <?= date('d/m/Y', strtotime($jurnal['Tanggal_Jurnal'])) ?>
                                 </td>
 
                                 <td>
-                                    <?= htmlspecialchars($jurnal['Nama_Akun']) ?>
+                                    <?= htmlspecialchars($jurnal['Nama_Akun'] ?? 'Akun tidak ditemukan') ?>
                                 </td>
 
                                 <td>
-                                    <?= htmlspecialchars($jurnal['Keterangan']) ?>
+                                    <?= htmlspecialchars($jurnal['Keterangan'] ?? '-') ?>
                                 </td>
 
                                 <td>
-                                    <?= htmlspecialchars($jurnal['Reff_Transaksi']) ?>
+                                    <?= htmlspecialchars($jurnal['Reff_Transaksi'] ?? '-') ?>
                                 </td>
 
                                 <td>
-                                    <?= $jurnal['Debit'] > 0
+                                    <?= (float) $jurnal['Debit'] > 0
                                         ? 'Rp ' . number_format($jurnal['Debit'], 0, ',', '.')
                                         : '-' ?>
                                 </td>
 
                                 <td>
-                                    <?= $jurnal['Kredit'] > 0
+                                    <?= (float) $jurnal['Kredit'] > 0
                                         ? 'Rp ' . number_format($jurnal['Kredit'], 0, ',', '.')
                                         : '-' ?>
                                 </td>
-
                             </tr>
 
                         <?php endforeach; ?>
