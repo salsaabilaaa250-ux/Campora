@@ -1,9 +1,7 @@
-
 <?php
 require_once __DIR__ . '/../Koneksi.php';
 require_once __DIR__ . '/../Function/PenjualanFunction.php';
 
-// Mengambil data penjualan dari database
 $queryPenjualan = getAllPenjualan($conn);
 ?>
 
@@ -11,7 +9,13 @@ $queryPenjualan = getAllPenjualan($conn);
     <h2>Penjualan</h2>
 
     <div class="penjualan-card">
-        <h3>Riwayat Transaksi Penjualan</h3>
+        <div class="penjualan-header">
+            <h3>Riwayat Transaksi Penjualan</h3>
+
+            <a href="index.php?page=pos" class="btn-detail">
+                + Transaksi Baru
+            </a>
+        </div>
 
         <div class="penjualan-table-wrapper">
             <table class="penjualan-table">
@@ -42,7 +46,7 @@ $queryPenjualan = getAllPenjualan($conn);
                                 </td>
 
                                 <td>
-                                    <?= htmlspecialchars($penjualan['Nama_Pelanggan']) ?>
+                                    <?= htmlspecialchars($penjualan['Nama_Pelanggan'] ?? '-') ?>
                                 </td>
 
                                 <td>
@@ -54,16 +58,35 @@ $queryPenjualan = getAllPenjualan($conn);
                                 </td>
 
                                 <td>
-                                    -
+                                    <?= htmlspecialchars($penjualan['Nomor_Faktur']) ?>
                                 </td>
 
                                 <td>
-                                    <a
-                                        href="index.php?page=detail_penjualan&id=<?= $penjualan['ID_Penjualan'] ?>"
-                                        class="btn-detail"
-                                    >
-                                        Detail
-                                    </a>
+                                    <div class="aksi-penjualan">
+
+                                        <a
+                                            href="index.php?page=detail_penjualan&id=<?= $penjualan['ID_Penjualan'] ?>"
+                                            class="btn-detail"
+                                        >
+                                            Detail
+                                        </a>
+
+                                        <a
+                                            href="index.php?page=edit_penjualan&id=<?= $penjualan['ID_Penjualan'] ?>"
+                                            class="btn-edit"
+                                        >
+                                            Edit
+                                        </a>
+
+                                        <a
+                                            href="index.php?page=hapus_penjualan&id=<?= $penjualan['ID_Penjualan'] ?>"
+                                            class="btn-hapus"
+                                            onclick="return confirm('Yakin ingin menghapus transaksi penjualan ini? Stok dan jurnal akan disesuaikan.')"
+                                        >
+                                            Hapus
+                                        </a>
+
+                                    </div>
                                 </td>
                             </tr>
 
