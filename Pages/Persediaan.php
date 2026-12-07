@@ -3,6 +3,7 @@ require_once __DIR__ . '/../Koneksi.php';
 
 $cari = isset($_GET['cari']) ? mysqli_real_escape_string($conn, $_GET['cari']) : '';
 
+// Mengambil data barang yang stoknya masih tersedia
 $queryBarang = mysqli_query($conn, "
     SELECT 
         barang.ID_Barang,
@@ -16,28 +17,37 @@ $queryBarang = mysqli_query($conn, "
     LEFT JOIN kategori_barang
         ON barang.ID_Kategori = kategori_barang.ID_Kategori
     WHERE 
-        barang.Kode_Barang LIKE '%$cari%'
-        OR barang.Nama_Barang LIKE '%$cari%'
-        OR kategori_barang.nama_kategori LIKE '%$cari%'
+        barang.Stock > 0
+        AND (
+            barang.Kode_Barang LIKE '%$cari%'
+            OR barang.Nama_Barang LIKE '%$cari%'
+            OR kategori_barang.nama_kategori LIKE '%$cari%'
+        )
     ORDER BY barang.Nama_Barang ASC
 ");
 
-// Mengambil jumlah jenis barang
+// Mengambil jumlah jenis barang yang stoknya tersedia
 $queryJumlahBarang = mysqli_query($conn, "
-    SELECT COUNT(*) AS total_barang FROM barang
+    SELECT COUNT(*) AS total_barang
+    FROM barang
+    WHERE Stock > 0
 ");
+
 $jumlahBarang = mysqli_fetch_assoc($queryJumlahBarang)['total_barang'];
 
 // Mengambil total stok
 $queryTotalStok = mysqli_query($conn, "
-    SELECT COALESCE(SUM(Stock), 0) AS total_stok FROM barang
+    SELECT COALESCE(SUM(Stock), 0) AS total_stok
+    FROM barang
 ");
+
 $totalStok = mysqli_fetch_assoc($queryTotalStok)['total_stok'];
 
 // Mengambil jumlah kategori
 $queryKategori = mysqli_query($conn, "
     SELECT COUNT(*) AS total_kategori FROM kategori_barang
 ");
+
 $jumlahKategori = mysqli_fetch_assoc($queryKategori)['total_kategori'];
 ?>
 
@@ -49,6 +59,7 @@ $jumlahKategori = mysqli_fetch_assoc($queryKategori)['total_kategori'];
             <h2>Persediaan Barang</h2>
         </div>
     </div>
+
     <div class="persediaan-summary">
 
         <div class="persediaan-card">
@@ -90,18 +101,21 @@ $jumlahKategori = mysqli_fetch_assoc($queryKategori)['total_kategori'];
 
             <form method="GET" action="index.php" class="persediaan-search">
                 <input type="hidden" name="page" value="persediaan">
+
                 <input
                     type="text"
                     name="cari"
                     placeholder="Cari kode atau nama barang..."
                     value="<?= htmlspecialchars($cari); ?>"
                 >
+
                 <button type="submit">Cari</button>
             </form>
         </div>
 
         <div class="persediaan-table-wrapper">
             <table class="persediaan-table">
+
                 <thead>
                     <tr>
                         <th>No.</th>
@@ -115,6 +129,7 @@ $jumlahKategori = mysqli_fetch_assoc($queryKategori)['total_kategori'];
                 </thead>
 
                 <tbody>
+
                     <?php if (mysqli_num_rows($queryBarang) > 0) { ?>
 
                         <?php $no = 1; ?>
@@ -156,12 +171,16 @@ $jumlahKategori = mysqli_fetch_assoc($queryKategori)['total_kategori'];
                                         ?>
 
                                         <?php if ($gambar != '') { ?>
+
                                             <img
                                                 src="<?= htmlspecialchars($gambarBarang); ?>"
                                                 alt="<?= htmlspecialchars($barang['Nama_Barang']); ?>"
                                             >
+
                                         <?php } else { ?>
+
                                             <div class="barang-no-image">📦</div>
+
                                         <?php } ?>
 
                                         <strong>
@@ -171,7 +190,9 @@ $jumlahKategori = mysqli_fetch_assoc($queryKategori)['total_kategori'];
                                     </div>
                                 </td>
 
-                                <td><?= htmlspecialchars($barang['Kode_Barang']); ?></td>
+                                <td>
+                                    <?= htmlspecialchars($barang['Kode_Barang']); ?>
+                                </td>
 
                                 <td>
                                     <?= htmlspecialchars($barang['Nama_Kategori'] ?? '-'); ?>
@@ -181,7 +202,9 @@ $jumlahKategori = mysqli_fetch_assoc($queryKategori)['total_kategori'];
                                     Rp <?= number_format($barang['Harga_Jual'], 0, ',', '.'); ?>
                                 </td>
 
-                                <td><?= $stok; ?> unit</td>
+                                <td>
+                                    <?= $stok; ?> unit
+                                </td>
 
                                 <td>
                                     <span class="stok-status <?= $kelasStatus; ?>">
@@ -201,7 +224,9 @@ $jumlahKategori = mysqli_fetch_assoc($queryKategori)['total_kategori'];
                         </tr>
 
                     <?php } ?>
+
                 </tbody>
+
             </table>
         </div>
 
