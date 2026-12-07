@@ -4,7 +4,7 @@
 
 /* HEADER */
 .beban-topbar {
-    max-width: 950px;
+    max-width: 1100px;
     margin: 0 auto 25px;
 }
 
@@ -25,7 +25,7 @@
     padding: 30px;
     border-radius: 12px;
     width: 100%;
-    max-width: 950px;
+    max-width: 1100px;
     margin: 0 auto;
     box-sizing: border-box;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
@@ -77,7 +77,7 @@
     border-color: #183D2B;
 }
 
-/* BUTTON */
+/* BUTTON SIMPAN */
 .beban-add-button {
     background: #183D2B;
     color: white;
@@ -91,4 +91,88 @@
 
 .beban-add-button:hover {
     background: #28563E;
+}
+
+/* TABEL TRANSAKSI */
+.transaksi-lainnya-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: center;
+}
+
+.transaksi-lainnya-table th,
+.transaksi-lainnya-table td {
+    padding: 14px 12px;
+    border: 1px solid #E2E2E2;
+}
+
+.transaksi-lainnya-table th {
+    background: #183D2B;
+    color: white;
+    font-weight: 600;
+}
+
+.transaksi-lainnya-table td {
+    color: #333;
+    background: white;
+}
+
+.transaksi-lainnya-table tbody tr:hover td {
+    background: #F5F7F3;
+}
+
+/* BUTTON EDIT DAN HAPUS */
+.transaksi-lainnya-table .btn-edit,
+.transaksi-lainnya-table .btn-hapus {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: none;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 2px;
+}
+
+.transaksi-lainnya-table .btn-edit {
+    background: #D9E8DC;
+    color: #183D2B;
+}
+
+.transaksi-lainnya-table .btn-edit:hover {
+    background: #BDD5C2;
+}
+
+.transaksi-lainnya-table .btn-hapus {
+    background: #F5DEDC;
+    color: #A52A2A;
+}
+
+.transaksi-lainnya-table .btn-hapus:hover {
+    background: #EBC5C1;
+}
+
+/* LINK BATAL EDIT */
+.beban-form > a {
+    color: #8B3B30;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .beban-page {
+        padding: 15px;
+    }
+
+    .beban-card {
+        padding: 18px;
+    }
+
+    .transaksi-lainnya-table {
+        min-width: 750px;
+    }
 }

@@ -91,9 +91,7 @@
     }
 }
 
-/* =========================
-   RESPONSIVE PROFIL
-========================= */
+/* RESPONSIVE PROFIL */
 @media (max-width: 500px) {
     .profil-page {
         padding: 15px;
@@ -109,9 +107,7 @@
     }
 }
 
-/* =========================
-   RESPONSIVE POS
-========================= */
+/* RESPONSIVE POS */
 @media (max-width: 1100px) {
     .pos-layout {
         grid-template-columns: 1fr;
@@ -128,9 +124,7 @@
     }
 }
 
-/* =========================
-   RESPONSIVE AKUN
-========================= */
+/* RESPONSIVE AKUN */
 @media (max-width: 700px) {
     .akun-page {
         padding: 20px;
