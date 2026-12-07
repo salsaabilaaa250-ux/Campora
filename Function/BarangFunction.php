@@ -1,22 +1,16 @@
 <?php
 
-// Mengambil seluruh data barang beserta kategorinya
+// Mengambil semua data barang beserta kategorinya
 function getAllBarang($conn) {
 
     $query = mysqli_query($conn, "
         SELECT
-            b.ID_Barang,
-            b.ID_Kategori,
-            b.Kode_Barang,
-            b.Nama_Barang,
-            b.Harga_Jual,
-            b.Stock,
-            b.Gambar,
-            k.Nama_Kategori
-        FROM barang b
-        LEFT JOIN kategori_barang k
-            ON b.ID_Kategori = k.ID_Kategori
-        ORDER BY b.Nama_Barang ASC
+            barang.*,
+            kategori_barang.Nama_Kategori
+        FROM barang
+        LEFT JOIN kategori_barang
+            ON barang.ID_Kategori = kategori_barang.ID_Kategori
+        ORDER BY barang.Nama_Barang ASC
     ");
 
     return $query;
@@ -26,25 +20,17 @@ function getAllBarang($conn) {
 // Mengambil barang berdasarkan ID
 function getBarangById($conn, $id) {
 
-    $stmt = mysqli_prepare($conn, "
+    $query = mysqli_query($conn, "
         SELECT *
         FROM barang
-        WHERE ID_Barang = ?
+        WHERE ID_Barang = '$id'
     ");
 
-    mysqli_stmt_bind_param($stmt, "i", $id);
-    mysqli_stmt_execute($stmt);
-
-    $result = mysqli_stmt_get_result($stmt);
-    $data = mysqli_fetch_assoc($result);
-
-    mysqli_stmt_close($stmt);
-
-    return $data;
+    return mysqli_fetch_assoc($query);
 }
 
 
-// Mengambil seluruh kategori barang
+// Mengambil semua kategori barang
 function getAllKategori($conn) {
 
     $query = mysqli_query($conn, "

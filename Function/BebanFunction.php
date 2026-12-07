@@ -1,5 +1,5 @@
 <?php
-// Mengambil semua akun beban
+
 function getAllAkunBeban($conn) {
 
     $query = mysqli_query($conn, "
@@ -285,3 +285,234 @@ function getAllBeban($conn) {
     return $query;
 }
 
+// EDIT TRANSAKSI BEBAN
+function ubahBeban($conn, $idBeban, $data) {
+
+    mysqli_begin_transaction($conn);
+
+    try {
+
+        $idAkun = (int) $data['ID_Akun'];
+        $tanggal = $data['Tanggal_Pembayaran'];
+        $jumlah = (float) $data['Jumlah_Pembayaran'];
+        $metode = $data['Metode_Pembayaran'];
+        $keterangan = trim($data['Keterangan']);
+
+        if ($jumlah <= 0 || $keterangan == '') {
+            throw new Exception("Data beban tidak valid.");
+        }
+
+        if (!in_array($metode, ['Cash', 'QRIS'])) {
+            throw new Exception("Metode pembayaran tidak valid.");
+        }
+
+        // Ambil nama akun beban
+        $stmt = mysqli_prepare($conn, "
+            SELECT Nama_Akun FROM akun
+            WHERE ID_Akun = ?
+              AND Kode_Akun >= '502'
+              AND Kode_Akun < '600'
+              AND Jenis_Laporan = 'Laba Rugi'
+              AND Saldo_Normal = 'Debit'
+        ");
+
+        mysqli_stmt_bind_param($stmt, "i", $idAkun);
+        mysqli_stmt_execute($stmt);
+        $akun = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+
+        if (!$akun) {
+            throw new Exception("Akun beban tidak ditemukan.");
+        }
+
+        // Ambil ID pembayaran
+        $stmt = mysqli_prepare($conn, "
+            SELECT ID_Pembayaran
+            FROM pembayaran
+            WHERE ID_Beban = ?
+            LIMIT 1
+        ");
+
+        mysqli_stmt_bind_param($stmt, "i", $idBeban);
+        mysqli_stmt_execute($stmt);
+        $pembayaran = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+
+        if (!$pembayaran) {
+            throw new Exception("Transaksi beban tidak ditemukan.");
+        }
+
+        $idPembayaran = (int) $pembayaran['ID_Pembayaran'];
+
+        // Tentukan akun kas atau bank
+        $kodeKas = ($metode == 'Cash') ? '101' : '102';
+
+        $stmt = mysqli_prepare($conn, "
+            SELECT ID_Akun FROM akun WHERE Kode_Akun = ?
+        ");
+
+        mysqli_stmt_bind_param($stmt, "s", $kodeKas);
+        mysqli_stmt_execute($stmt);
+        $kas = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+
+        if (!$kas) {
+            throw new Exception("Akun kas atau bank tidak ditemukan.");
+        }
+
+        $idAkunKas = (int) $kas['ID_Akun'];
+        $namaBeban = $akun['Nama_Akun'];
+
+        // Update tabel beban
+        $stmt = mysqli_prepare($conn, "
+            UPDATE beban
+            SET Nama_Beban = ?, Keterangan = ?
+            WHERE ID_Beban = ?
+        ");
+
+        mysqli_stmt_bind_param(
+            $stmt,
+            "ssi",
+            $namaBeban,
+            $keterangan,
+            $idBeban
+        );
+
+        mysqli_stmt_execute($stmt);
+
+        // Update tabel pembayaran
+        $stmt = mysqli_prepare($conn, "
+            UPDATE pembayaran
+            SET Tanggal_Pembayaran = ?,
+                Jumlah_Pembayaran = ?,
+                Metode_Pembayaran = ?
+            WHERE ID_Pembayaran = ?
+        ");
+
+        mysqli_stmt_bind_param(
+            $stmt,
+            "sdsi",
+            $tanggal,
+            $jumlah,
+            $metode,
+            $idPembayaran
+        );
+
+        mysqli_stmt_execute($stmt);
+
+        // Update jurnal debit (akun beban)
+        $stmt = mysqli_prepare($conn, "
+            UPDATE jurnal_umum
+            SET ID_Akun = ?,
+                Tanggal_Jurnal = ?,
+                Debit = ?,
+                Keterangan = ?
+            WHERE ID_Pembayaran = ?
+              AND Debit > 0
+        ");
+
+        mysqli_stmt_bind_param(
+            $stmt,
+            "isdsi",
+            $idAkun,
+            $tanggal,
+            $jumlah,
+            $keterangan,
+            $idPembayaran
+        );
+
+        mysqli_stmt_execute($stmt);
+
+        // Update jurnal kredit (kas atau bank)
+        $stmt = mysqli_prepare($conn, "
+            UPDATE jurnal_umum
+            SET ID_Akun = ?,
+                Tanggal_Jurnal = ?,
+                Kredit = ?,
+                Keterangan = ?
+            WHERE ID_Pembayaran = ?
+              AND Kredit > 0
+        ");
+
+        mysqli_stmt_bind_param(
+            $stmt,
+            "isdsi",
+            $idAkunKas,
+            $tanggal,
+            $jumlah,
+            $keterangan,
+            $idPembayaran
+        );
+
+        mysqli_stmt_execute($stmt);
+
+        mysqli_commit($conn);
+
+        return true;
+
+    } catch (Throwable $e) {
+
+        mysqli_rollback($conn);
+        throw $e;
+    }
+}
+
+// HAPUS TRANSAKSI BEBAN
+function hapusBeban($conn, $idBeban) {
+
+    mysqli_begin_transaction($conn);
+
+    try {
+
+        // Ambil ID pembayaran
+        $stmt = mysqli_prepare($conn, "
+            SELECT ID_Pembayaran
+            FROM pembayaran
+            WHERE ID_Beban = ?
+        ");
+
+        mysqli_stmt_bind_param($stmt, "i", $idBeban);
+        mysqli_stmt_execute($stmt);
+
+        $pembayaran = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+
+        if (!$pembayaran) {
+            throw new Exception("Transaksi beban tidak ditemukan.");
+        }
+
+        $idPembayaran = (int) $pembayaran['ID_Pembayaran'];
+
+        // Hapus jurnal transaksi
+        $stmt = mysqli_prepare($conn, "
+            DELETE FROM jurnal_umum
+            WHERE ID_Pembayaran = ?
+        ");
+
+        mysqli_stmt_bind_param($stmt, "i", $idPembayaran);
+        mysqli_stmt_execute($stmt);
+
+        // Hapus pembayaran
+        $stmt = mysqli_prepare($conn, "
+            DELETE FROM pembayaran
+            WHERE ID_Pembayaran = ?
+        ");
+
+        mysqli_stmt_bind_param($stmt, "i", $idPembayaran);
+        mysqli_stmt_execute($stmt);
+
+        // Hapus data beban
+        $stmt = mysqli_prepare($conn, "
+            DELETE FROM beban
+            WHERE ID_Beban = ?
+        ");
+
+        mysqli_stmt_bind_param($stmt, "i", $idBeban);
+        mysqli_stmt_execute($stmt);
+
+        mysqli_commit($conn);
+
+        return true;
+
+    } catch (Throwable $e) {
+
+        mysqli_rollback($conn);
+        throw $e;
+    }
+}
