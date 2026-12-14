@@ -1,6 +1,6 @@
 <?php
 
-//read (ini daftar akunnya apa aja yang udh terteran dipilihan)
+// READ: Menampilkan daftar akun beban
 function getAllAkunBeban($conn) {
 
     $query = mysqli_query($conn, "
@@ -17,7 +17,7 @@ function getAllAkunBeban($conn) {
 }
 
 
-// create (misal si nama akun nya belum ada dipilihan)
+// CREATE: Menambahkan akun beban baru
 function tambahAkunBeban($conn, $namaAkun) {
 
     $namaAkun = trim($namaAkun);
@@ -40,6 +40,7 @@ function tambahAkunBeban($conn, $namaAkun) {
         throw new Exception("Kode akun beban sudah penuh.");
     }
 
+    // Mengecek apakah akun sudah tersedia
     $cek = mysqli_prepare($conn, "
         SELECT ID_Akun
         FROM akun
@@ -57,6 +58,7 @@ function tambahAkunBeban($conn, $namaAkun) {
 
     $kodeBaru = (string) $kodeBaru;
 
+    // Menambahkan akun
     $query = mysqli_prepare($conn, "
         INSERT INTO akun
         (Kode_Akun, Nama_Akun, Jenis_Laporan, Saldo_Normal)
@@ -73,7 +75,7 @@ function tambahAkunBeban($conn, $namaAkun) {
 }
 
 
-// create ini buat nyimpen hasil beban
+// CREATE: Menyimpan transaksi beban
 function simpanBeban($conn, $data) {
 
     mysqli_begin_transaction($conn);
@@ -189,7 +191,7 @@ function simpanBeban($conn, $data) {
         // Nomor referensi transaksi
         $reff = 'BB-' . date('YmdHis');
 
-        // masukin ke si jurnal
+        // Menyimpan jurnal debit
         $queryJurnal = mysqli_prepare($conn, "
             INSERT INTO jurnal_umum (
                 ID_Akun,
@@ -253,13 +255,13 @@ function simpanBeban($conn, $data) {
 
         mysqli_rollback($conn);
         throw $e;
-
     }
 }
 
 
-// read (menampilkan daftar beban yang sudah disimpan)
+// READ: Menampilkan daftar beban
 function getAllBeban($conn) {
+
     $query = mysqli_query($conn, "
         SELECT
             b.ID_Beban,
@@ -285,7 +287,8 @@ function getAllBeban($conn) {
     return $query;
 }
 
-// EDIT 
+
+// UPDATE: Mengubah transaksi beban
 function ubahBeban($conn, $idBeban, $data) {
 
     mysqli_begin_transaction($conn);
@@ -306,59 +309,61 @@ function ubahBeban($conn, $idBeban, $data) {
             throw new Exception("Metode pembayaran tidak valid.");
         }
 
-        // Ambil nama akun beban
+        // Mengambil nama akun beban dan ID pembayaran melalui JOIN bukan limit lagi teh hehe
         $stmt = mysqli_prepare($conn, "
-            SELECT Nama_Akun FROM akun
-            WHERE ID_Akun = ?
-              AND Kode_Akun >= '502'
-              AND Kode_Akun < '600'
-              AND Jenis_Laporan = 'Laba Rugi'
-              AND Saldo_Normal = 'Debit'
+            SELECT
+                a.Nama_Akun,
+                p.ID_Pembayaran
+            FROM beban b
+            INNER JOIN pembayaran p
+                ON b.ID_Beban = p.ID_Beban
+            INNER JOIN akun a
+                ON a.ID_Akun = ?
+            WHERE b.ID_Beban = ?
+              AND a.Kode_Akun >= '502'
+              AND a.Kode_Akun < '600'
+              AND a.Jenis_Laporan = 'Laba Rugi'
+              AND a.Saldo_Normal = 'Debit'
         ");
 
-        mysqli_stmt_bind_param($stmt, "i", $idAkun);
+        mysqli_stmt_bind_param($stmt, "ii", $idAkun, $idBeban);
         mysqli_stmt_execute($stmt);
-        $akun = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+
+        $hasil = mysqli_stmt_get_result($stmt);
+        $akun = mysqli_fetch_assoc($hasil);
+
+        mysqli_stmt_close($stmt);
 
         if (!$akun) {
-            throw new Exception("Akun beban tidak ditemukan.");
+            throw new Exception(
+                "Akun beban atau transaksi pembayaran tidak ditemukan."
+            );
         }
 
-        // Ambil ID pembayaran
-        $stmt = mysqli_prepare($conn, "
-            SELECT ID_Pembayaran
-            FROM pembayaran
-            WHERE ID_Beban = ?
-            LIMIT 1
-        ");
+        $idPembayaran = (int) $akun['ID_Pembayaran'];
+        $namaBeban = $akun['Nama_Akun'];
 
-        mysqli_stmt_bind_param($stmt, "i", $idBeban);
-        mysqli_stmt_execute($stmt);
-        $pembayaran = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
-
-        if (!$pembayaran) {
-            throw new Exception("Transaksi beban tidak ditemukan.");
-        }
-
-        $idPembayaran = (int) $pembayaran['ID_Pembayaran'];
-
-        // Tentukan akun kas atau bank
+        // Menentukan akun kas atau bank
         $kodeKas = ($metode == 'Cash') ? '101' : '102';
 
         $stmt = mysqli_prepare($conn, "
-            SELECT ID_Akun FROM akun WHERE Kode_Akun = ?
+            SELECT ID_Akun
+            FROM akun
+            WHERE Kode_Akun = ?
         ");
 
         mysqli_stmt_bind_param($stmt, "s", $kodeKas);
         mysqli_stmt_execute($stmt);
+
         $kas = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+
+        mysqli_stmt_close($stmt);
 
         if (!$kas) {
             throw new Exception("Akun kas atau bank tidak ditemukan.");
         }
 
         $idAkunKas = (int) $kas['ID_Akun'];
-        $namaBeban = $akun['Nama_Akun'];
 
         // Update tabel beban
         $stmt = mysqli_prepare($conn, "
@@ -376,6 +381,7 @@ function ubahBeban($conn, $idBeban, $data) {
         );
 
         mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
 
         // Update tabel pembayaran
         $stmt = mysqli_prepare($conn, "
@@ -396,6 +402,7 @@ function ubahBeban($conn, $idBeban, $data) {
         );
 
         mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
 
         // Update jurnal debit (akun beban)
         $stmt = mysqli_prepare($conn, "
@@ -419,6 +426,7 @@ function ubahBeban($conn, $idBeban, $data) {
         );
 
         mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
 
         // Update jurnal kredit (kas atau bank)
         $stmt = mysqli_prepare($conn, "
@@ -442,6 +450,7 @@ function ubahBeban($conn, $idBeban, $data) {
         );
 
         mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
 
         mysqli_commit($conn);
 
@@ -454,14 +463,15 @@ function ubahBeban($conn, $idBeban, $data) {
     }
 }
 
-// HAPUS 
+
+// DELETE: Menghapus transaksi beban
 function hapusBeban($conn, $idBeban) {
 
     mysqli_begin_transaction($conn);
 
     try {
 
-        // Ambil ID pembayaran
+        // Mengambil ID pembayaran
         $stmt = mysqli_prepare($conn, "
             SELECT ID_Pembayaran
             FROM pembayaran
@@ -472,6 +482,7 @@ function hapusBeban($conn, $idBeban) {
         mysqli_stmt_execute($stmt);
 
         $pembayaran = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+        mysqli_stmt_close($stmt);
 
         if (!$pembayaran) {
             throw new Exception("Transaksi beban tidak ditemukan.");
@@ -479,7 +490,7 @@ function hapusBeban($conn, $idBeban) {
 
         $idPembayaran = (int) $pembayaran['ID_Pembayaran'];
 
-        // Hapus jurnal transaksi
+        // Menghapus jurnal transaksi
         $stmt = mysqli_prepare($conn, "
             DELETE FROM jurnal_umum
             WHERE ID_Pembayaran = ?
@@ -487,8 +498,9 @@ function hapusBeban($conn, $idBeban) {
 
         mysqli_stmt_bind_param($stmt, "i", $idPembayaran);
         mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
 
-        // Hapus pembayaran
+        // Menghapus pembayaran
         $stmt = mysqli_prepare($conn, "
             DELETE FROM pembayaran
             WHERE ID_Pembayaran = ?
@@ -496,8 +508,9 @@ function hapusBeban($conn, $idBeban) {
 
         mysqli_stmt_bind_param($stmt, "i", $idPembayaran);
         mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
 
-        // Hapus data beban
+        // Menghapus data beban
         $stmt = mysqli_prepare($conn, "
             DELETE FROM beban
             WHERE ID_Beban = ?
@@ -505,6 +518,7 @@ function hapusBeban($conn, $idBeban) {
 
         mysqli_stmt_bind_param($stmt, "i", $idBeban);
         mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
 
         mysqli_commit($conn);
 
@@ -516,3 +530,5 @@ function hapusBeban($conn, $idBeban) {
         throw $e;
     }
 }
+
+?>
