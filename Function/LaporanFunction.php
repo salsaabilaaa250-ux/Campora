@@ -1,5 +1,5 @@
 <?php
-
+//ini karna semua hasil pengolahan jadi dungsinya read aja
 // FUNGSI BUKU BESAR
 function getDataBukuBesar($conn) {
 
@@ -26,10 +26,13 @@ function getDataBukuBesar($conn) {
 
     $dataBukuBesar = [];
 
+    //mengambil data satu satu
     while ($data = mysqli_fetch_assoc($query)) {
 
+        //mengambil id akun
         $id = $data['ID_Akun'];
 
+        //ngecek udh punya penyimpanan belum si akunnya
         if (!isset($dataBukuBesar[$id])) {
             $dataBukuBesar[$id] = [
                 'kode' => $data['Kode_Akun'],
@@ -38,6 +41,7 @@ function getDataBukuBesar($conn) {
             ];
         }
 
+        // Kalau ID_Jurnal tidak NULL (berarti ada transaksi), data transaksinya dimasukkan ke array diatas
         if ($data['ID_Jurnal'] !== null) {
 
             $dataBukuBesar[$id]['transaksi'][] = [
@@ -54,11 +58,7 @@ function getDataBukuBesar($conn) {
     return $dataBukuBesar;
 }
 
-
-// ==========================================
-// FUNGSI NERACA
-// ==========================================
-
+//neraca
 function getDataNeraca($conn) {
 
     $query = mysqli_query($conn, "
@@ -78,6 +78,7 @@ function getDataNeraca($conn) {
         ORDER BY a.Kode_Akun
     ");
 
+    //nge cek query berhasil atau ngga
     if (!$query) {
         die('Gagal mengambil data Neraca: ' . mysqli_error($conn));
     }
@@ -90,6 +91,7 @@ function getDataNeraca($conn) {
     $totalUtang = 0;
     $totalModalAkun = 0;
 
+    //php nya ngambil query 1 per 1
     while ($akun = mysqli_fetch_assoc($query)) {
 
         if ($akun['Saldo_Normal'] == 'Debit') {

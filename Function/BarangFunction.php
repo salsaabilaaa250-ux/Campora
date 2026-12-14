@@ -1,5 +1,6 @@
 <?php
 
+//Fungsi nya read
 // Mengambil semua data barang beserta kategorinya
 function getAllBarang($conn) {
 
@@ -17,7 +18,7 @@ function getAllBarang($conn) {
 }
 
 
-// Mengambil barang berdasarkan ID
+// ini di persediaan fungsi kaya search berdasar kategori
 function getBarangById($conn, $id) {
 
     $query = mysqli_query($conn, "
@@ -30,7 +31,7 @@ function getBarangById($conn, $id) {
 }
 
 
-// Mengambil semua kategori barang
+// ini di persediaan fungsi kaya search berdasar kategori
 function getAllKategori($conn) {
 
     $query = mysqli_query($conn, "

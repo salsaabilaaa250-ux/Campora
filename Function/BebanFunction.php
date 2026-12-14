@@ -1,5 +1,6 @@
 <?php
 
+//read (ini daftar akunnya apa aja yang udh terteran dipilihan)
 function getAllAkunBeban($conn) {
 
     $query = mysqli_query($conn, "
@@ -16,7 +17,7 @@ function getAllAkunBeban($conn) {
 }
 
 
-// Menambahkan akun beban baru
+// create (misal si nama akun nya belum ada dipilihan)
 function tambahAkunBeban($conn, $namaAkun) {
 
     $namaAkun = trim($namaAkun);
@@ -72,7 +73,7 @@ function tambahAkunBeban($conn, $namaAkun) {
 }
 
 
-// Menyimpan transaksi beban dan jurnal otomatis
+// create ini buat nyimpen hasil beban
 function simpanBeban($conn, $data) {
 
     mysqli_begin_transaction($conn);
@@ -188,7 +189,7 @@ function simpanBeban($conn, $data) {
         // Nomor referensi transaksi
         $reff = 'BB-' . date('YmdHis');
 
-        // Jurnal debit: akun beban
+        // masukin ke si jurnal
         $queryJurnal = mysqli_prepare($conn, "
             INSERT INTO jurnal_umum (
                 ID_Akun,
@@ -257,9 +258,8 @@ function simpanBeban($conn, $data) {
 }
 
 
-// Mengambil riwayat transaksi beban
+// read (menampilkan daftar beban yang sudah disimpan)
 function getAllBeban($conn) {
-
     $query = mysqli_query($conn, "
         SELECT
             b.ID_Beban,
@@ -285,7 +285,7 @@ function getAllBeban($conn) {
     return $query;
 }
 
-// EDIT TRANSAKSI BEBAN
+// EDIT 
 function ubahBeban($conn, $idBeban, $data) {
 
     mysqli_begin_transaction($conn);
@@ -454,7 +454,7 @@ function ubahBeban($conn, $idBeban, $data) {
     }
 }
 
-// HAPUS TRANSAKSI BEBAN
+// HAPUS 
 function hapusBeban($conn, $idBeban) {
 
     mysqli_begin_transaction($conn);

@@ -1,6 +1,7 @@
 <?php
 
-// Mengambil seluruh data supplier
+//functionnya hanya read
+// ini buat nampilin sidaftar suplier nya
 function getAllSupplier($conn) {
 
     $query = mysqli_query($conn, "

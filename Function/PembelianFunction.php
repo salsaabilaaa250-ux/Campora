@@ -1,6 +1,7 @@
 <?php
 
-// MENGAMBIL SELURUH DATA PEMBELIAN
+//fungsi nya CRUD
+// READ (Melihat daftar pembelian)
 function getAllPembelian($conn) {
 
     $query = mysqli_query($conn, "
@@ -27,7 +28,7 @@ function getAllPembelian($conn) {
     return $query;
 }
 
-// MENGAMBIL DETAIL PEMBELIAN
+// READ jugaa (inituh nampilin data yang dari si detail pembelian)
 function getDetailPembelian($conn, $id) {
 
     $stmt = mysqli_prepare($conn, "
@@ -65,13 +66,10 @@ function getDetailPembelian($conn, $id) {
     return $data;
 }
 
-// MENYIMPAN TRANSAKSI PEMBELIAN
+//CREATEE (menyimpan hasil pembelian)
 function simpanPembelian($conn, $data, $files) {
-
     mysqli_begin_transaction($conn);
-
     try {
-
         $idSupplier = (int) ($data['ID_Supplier'] ?? 0);
         $nomorFaktur = trim($data['Nomor_Faktur'] ?? '');
         $tanggal = $data['Tanggal_Pembelian'] ?? '';
@@ -93,10 +91,8 @@ function simpanPembelian($conn, $data, $files) {
             throw new Exception("Minimal harus ada satu barang.");
         }
 
-        // SIMPAN DATA PEMBELIAN
-
+        // NAH INITUH PROSES NYIMPEN INFORMASI KE SI DATABASE NYAAA
         $status = 'Selesai';
-
         $stmt = mysqli_prepare($conn, "
             INSERT INTO pembelian
             (ID_Supplier, Nomor_Faktur, Tanggal_Pembelian, Status_Pembelian)
@@ -113,13 +109,10 @@ function simpanPembelian($conn, $data, $files) {
         );
 
         mysqli_stmt_execute($stmt);
-
         $idPembelian = mysqli_insert_id($conn);
-
         mysqli_stmt_close($stmt);
 
-        // PROSES BARANG PEMBELIAN
-
+        // PROSES PEMBELIAN SI BARANG
         $totalPembelian = 0;
 
         foreach ($data['jenis'] as $i => $jenis) {
@@ -132,9 +125,7 @@ function simpanPembelian($conn, $data, $files) {
             }
 
             // BARANG BARU
-
             if ($jenis == 'baru') {
-
                 $idKategori = (int) ($data['ID_Kategori'][$i] ?? 0);
                 $kodeBarang = trim($data['Kode_Barang'][$i] ?? '');
                 $namaBarang = trim($data['Nama_Barang'][$i] ?? '');
@@ -150,7 +141,6 @@ function simpanPembelian($conn, $data, $files) {
                 }
 
                 // CEK KODE BARANG
-
                 $stmt = mysqli_prepare($conn, "
                     SELECT ID_Barang
                     FROM barang
@@ -172,7 +162,6 @@ function simpanPembelian($conn, $data, $files) {
                 }
 
                 // CEK GAMBAR
-
                 if (
                     !isset($files['Gambar']['name'][$i]) ||
                     $files['Gambar']['error'][$i] != UPLOAD_ERR_OK
@@ -199,9 +188,7 @@ function simpanPembelian($conn, $data, $files) {
                 }
 
                 // FOLDER PENYIMPANAN GAMBAR
-
                 $folderUpload = __DIR__ . '/../Assets/uploads/barang/';
-
                 if (!is_dir($folderUpload)) {
                     if (!mkdir($folderUpload, 0777, true)) {
                         throw new Exception("Folder gambar tidak dapat dibuat.");
@@ -217,8 +204,7 @@ function simpanPembelian($conn, $data, $files) {
 
                 $pathGambar = 'Assets/uploads/barang/' . $namaGambar;
 
-                // SIMPAN BARANG BARU KE TABEL BARANG
-
+                // NAHHH INI MENYIMPANN SI BARANG KE DATABASE TABEL BARANG
                 $stmt = mysqli_prepare($conn, "
                     INSERT INTO barang
                     (
@@ -251,9 +237,7 @@ function simpanPembelian($conn, $data, $files) {
             }
 
             // BARANG LAMA
-
             elseif ($jenis == 'lama') {
-
                 $idBarang = (int) ($data['ID_Barang'][$i] ?? 0);
 
                 if ($idBarang <= 0) {
@@ -285,7 +269,6 @@ function simpanPembelian($conn, $data, $files) {
             }
 
             // SIMPAN DETAIL PEMBELIAN
-
             $subtotal = $jumlah * $harga;
             $totalPembelian += $subtotal;
 
@@ -308,8 +291,7 @@ function simpanPembelian($conn, $data, $files) {
             mysqli_stmt_execute($stmt);
             mysqli_stmt_close($stmt);
 
-            // TAMBAH STOK BARANG
-
+            // TAMBAH STOK BARANG ke database barang
             $stmt = mysqli_prepare($conn, "
                 UPDATE barang
                 SET Stock = Stock + ?
@@ -333,11 +315,7 @@ function simpanPembelian($conn, $data, $files) {
             mysqli_stmt_close($stmt);
         }
 
-        // SIMPAN PEMBAYARAN
-
-       
-        // SIMPAN PEMBAYARAN
-
+        // SIMPAN PEMBAYARAN ke database pembayaran juga
         $statusPembayaran = 'Lunas';
 
         $stmt = mysqli_prepare($conn, "
@@ -369,9 +347,7 @@ function simpanPembelian($conn, $data, $files) {
 
         mysqli_stmt_close($stmt);
 
-
-        // BUAT JURNAL PEMBELIAN
-
+        // INI BUAT JURNAL
         buatJurnalPembelian(
             $conn,
             $idPembayaran,
@@ -401,8 +377,7 @@ function buatJurnalPembelian(
     $metodePembayaran
 ) {
 
-    // MENGAMBIL AKUN PERSEDIAAN
-
+    // MENGAMBIL AKUN PERSEDIAAN, tapi cari dulu di tabel akun 
     $stmt = mysqli_prepare($conn, "
         SELECT ID_Akun
         FROM akun
@@ -425,7 +400,6 @@ function buatJurnalPembelian(
     $idAkunPersediaan = (int) $akunPersediaan['ID_Akun'];
 
     // MENENTUKAN AKUN KAS ATAU BANK
-
     if ($metodePembayaran == 'Cash') {
         $namaAkun = 'Kas';
     } else {
@@ -455,12 +429,10 @@ function buatJurnalPembelian(
     $idAkunPembayaran = (int) $akunPembayaran['ID_Akun'];
 
     // REFERENSI TRANSAKSI
-
     $nomorJurnal = 'JP-' . date('YmdHis');
     $keterangan = 'Pembelian barang';
 
     // JURNAL DEBIT PERSEDIAAN
-
     $stmt = mysqli_prepare($conn, "
         INSERT INTO jurnal_umum
         (
@@ -490,7 +462,6 @@ function buatJurnalPembelian(
     mysqli_stmt_close($stmt);
 
     // JURNAL KREDIT KAS / BANK
-
     $stmt = mysqli_prepare($conn, "
         INSERT INTO jurnal_umum
         (
@@ -522,7 +493,6 @@ function buatJurnalPembelian(
 
 // MEMERIKSA KETERSEDIAAN STOK PEMBELIAN
 function periksaStokPembelian($conn, $idPembelian) {
-
     $stmt = mysqli_prepare($conn, "
         SELECT ID_Barang, SUM(Jumlah) AS Total_Jumlah
         FROM detail_pembelian
@@ -577,7 +547,7 @@ function periksaStokPembelian($conn, $idPembelian) {
     return $daftarBarang;
 }
 
-// MENGUBAH TRANSAKSI PEMBELIAN
+//EDIT/UPDATE
 function ubahPembelian($conn, $idPembelian, $data) {
 
     mysqli_begin_transaction($conn);
@@ -603,8 +573,7 @@ function ubahPembelian($conn, $idPembelian, $data) {
             throw new Exception("Metode pembayaran tidak valid.");
         }
 
-        // CEK TRANSAKSI
-
+        // CEK TRANSAKSI yang mau di edit ada didatabase ga
         $stmt = mysqli_prepare($conn, "
             SELECT ID_Pembelian
             FROM pembelian
@@ -626,7 +595,6 @@ function ubahPembelian($conn, $idPembelian, $data) {
         }
 
         // AMBIL DETAIL BARANG LAMA
-
         $stmt = mysqli_prepare($conn, "
             SELECT ID_Barang, SUM(Jumlah) AS Jumlah
             FROM detail_pembelian

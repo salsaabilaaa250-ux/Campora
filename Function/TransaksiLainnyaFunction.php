@@ -1,5 +1,6 @@
 <?php
-
+//inimah full CRUD
+//create
 // Menentukan pasangan akun transaksi
 function tentukanAkunTransaksiLainnya($conn, $jenis, $metode) {
 
@@ -136,7 +137,7 @@ function simpanPasanganJurnalTL(
 }
 
 
-// Menampilkan seluruh transaksi lainnya
+// READ Menampilkan seluruh transaksi lainnya
 function getAllTransaksiLainnya($conn) {
 
     return mysqli_query($conn, "
@@ -161,10 +162,8 @@ function getAllTransaksiLainnya($conn) {
     ");
 }
 
-
-// Mengambil satu transaksi untuk diedit
+// ini misal mau ngedit, disini data lama di form dimunculkan
 function getDetailTransaksiLainnya($conn, $reff) {
-
     $query = mysqli_prepare($conn, "
         SELECT
             j.Reff_Transaksi,
@@ -190,7 +189,7 @@ function getDetailTransaksiLainnya($conn, $reff) {
 }
 
 
-// Menyimpan transaksi baru
+// CREATEE NAMBAH TRANSAKSI BARU
 function simpanTransaksiLainnya($conn, $data) {
 
     try {
@@ -216,7 +215,7 @@ function simpanTransaksiLainnya($conn, $data) {
         mysqli_begin_transaction($conn);
 
         if ($jenis == 'modal') {
-
+            //Mengecek apakah modal awal udh prnah dicatat atau belum
             $cek = mysqli_query($conn, "
                 SELECT COUNT(*) AS jumlah
                 FROM jurnal_umum
@@ -230,6 +229,7 @@ function simpanTransaksiLainnya($conn, $data) {
             }
         }
 
+        //ini proses nyimpen ke jurnalnya
         simpanPasanganJurnalTL(
             $conn,
             $tanggal,
@@ -253,7 +253,7 @@ function simpanTransaksiLainnya($conn, $data) {
 }
 
 
-// Mengedit transaksi dan memperbarui jurnal
+// UPDATE DAN MEMPERBARUI JURNAL
 function updateTransaksiLainnya($conn, $data) {
 
     try {

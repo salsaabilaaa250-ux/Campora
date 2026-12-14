@@ -1,5 +1,6 @@
 <?php
 
+//jurnal cuman read
 // Mengambil data jurnal umum
 function getDataJurnal($conn) {
 

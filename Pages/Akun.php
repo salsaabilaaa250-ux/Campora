@@ -1,39 +1,11 @@
-
 <?php
-require_once __DIR__ . '/../Koneksi.php';
+require_once 'Koneksi.php';
+require_once 'Function/AkunFunction.php';
 
-// PROSES SIMPAN DATA AKUN
-if (isset($_POST['simpan'])) {
-    $kode = mysqli_real_escape_string($conn, $_POST['kode']);
-    $nama = mysqli_real_escape_string($conn, $_POST['nama']);
-    $jenis = mysqli_real_escape_string($conn, $_POST['jenis']);
-    $saldo = mysqli_real_escape_string($conn, $_POST['saldo']);
+$query = getDataAkun($conn);
 
-    $simpan = mysqli_query($conn, "
-        INSERT INTO akun (Kode_Akun, Nama_Akun, Jenis_Laporan, Saldo_Normal)
-        VALUES ('$kode', '$nama', '$jenis', '$saldo')
-    ");
-
-    if ($simpan) {
-        echo "<script>alert('Data akun berhasil ditambahkan!'); window.location='index.php?page=Akun';</script>";
-        exit;
-    } else {
-        echo "<script>alert('Gagal menambahkan data akun!');</script>";
-    }
-}
-
-// AMBIL DATA AKUN
-$query = mysqli_query($conn, "
-    SELECT 
-        a.Kode_Akun,
-        a.Nama_Akun,
-        COALESCE(SUM(j.Debit), 0) AS Debit,
-        COALESCE(SUM(j.Kredit), 0) AS Kredit
-    FROM akun a
-    LEFT JOIN jurnal_umum j ON a.ID_Akun = j.ID_Akun
-    GROUP BY a.ID_Akun, a.Kode_Akun, a.Nama_Akun
-    ORDER BY a.Kode_Akun ASC
-");
+$totalDebit = 0;
+$totalKredit = 0;
 ?>
 
 <div class="akun-page">
@@ -46,7 +18,6 @@ $query = mysqli_query($conn, "
             <p>Informasi akun keuangan CAMPORA.</p>
         </div>
 
-        <!-- INFORMASI KONTAK -->
         <div class="akun-contact">
 
             <div class="akun-contact-item">
@@ -61,65 +32,15 @@ $query = mysqli_query($conn, "
 
     </div>
 
-    <!-- FORM TAMBAH AKUN -->
+    <!-- TABEL DATA AKUN -->
     <div class="akun-card">
-
-        <div class="akun-card-header">
-            <h3>Tambah Data Akun</h3>
-        </div>
-
-        <form method="POST" class="akun-form">
-
-            <div class="akun-form-grid">
-
-                <div class="akun-form-group">
-                    <label>Kode Akun</label>
-                    <input type="text" name="kode"
-                        placeholder="Contoh: 101" required>
-                </div>
-
-                <div class="akun-form-group">
-                    <label>Nama Akun</label>
-                    <input type="text" name="nama"
-                        placeholder="Masukkan nama akun" required>
-                </div>
-
-                <div class="akun-form-group">
-                    <label>Jenis Laporan</label>
-                    <select name="jenis" required>
-                        <option value="">Pilih Jenis Laporan</option>
-                        <option value="Neraca">Neraca</option>
-                        <option value="Laba Rugi">Laba Rugi</option>
-                    </select>
-                </div>
-
-                <div class="akun-form-group">
-                    <label>Saldo Normal</label>
-                    <select name="saldo" required>
-                        <option value="">Pilih Saldo Normal</option>
-                        <option value="Debit">Debit</option>
-                        <option value="Kredit">Kredit</option>
-                    </select>
-                </div>
-
-            </div>
-
-            <button type="submit" name="simpan" class="akun-add-button">
-                + Simpan Akun
-            </button>
-
-        </form>
-
-    </div>
-
-    <!-- TABEL AKUN -->
-    <div class="akun-card" style="margin-top: 25px;">
 
         <div class="akun-card-header">
             <h3>Data Akun</h3>
         </div>
 
         <div class="akun-table-wrapper">
+
             <table class="akun-table">
 
                 <thead>
@@ -136,12 +57,34 @@ $query = mysqli_query($conn, "
                     <?php if (mysqli_num_rows($query) > 0) { ?>
 
                         <?php while ($data = mysqli_fetch_assoc($query)) { ?>
+
+                            <?php
+                            $totalDebit += $data['Debit'];
+                            $totalKredit += $data['Kredit'];
+                            ?>
+
                             <tr>
                                 <td><?= htmlspecialchars($data['Kode_Akun']); ?></td>
+
                                 <td><?= htmlspecialchars($data['Nama_Akun']); ?></td>
-                                <td>Rp <?= number_format($data['Debit'], 0, ',', '.'); ?></td>
-                                <td>Rp <?= number_format($data['Kredit'], 0, ',', '.'); ?></td>
+
+                                <td>
+                                    <?php if ($data['Debit'] > 0) { ?>
+                                        Rp <?= number_format($data['Debit'], 0, ',', '.'); ?>
+                                    <?php } else { ?>
+                                        -
+                                    <?php } ?>
+                                </td>
+
+                                <td>
+                                    <?php if ($data['Kredit'] > 0) { ?>
+                                        Rp <?= number_format($data['Kredit'], 0, ',', '.'); ?>
+                                    <?php } else { ?>
+                                        -
+                                    <?php } ?>
+                                </td>
                             </tr>
+
                         <?php } ?>
 
                     <?php } else { ?>
@@ -154,9 +97,24 @@ $query = mysqli_query($conn, "
 
                 </tbody>
 
-            </table>
-        </div>
+                <!-- TOTAL -->
+                <tfoot>
+                    <tr>
+                        <th colspan="2">TOTAL</th>
 
+                        <th>
+                            Rp <?= number_format($totalDebit, 0, ',', '.'); ?>
+                        </th>
+
+                        <th>
+                            Rp <?= number_format($totalKredit, 0, ',', '.'); ?>
+                        </th>
+                    </tr>
+                </tfoot>
+
+            </table>
+
+        </div>
     </div>
 
 </div>
