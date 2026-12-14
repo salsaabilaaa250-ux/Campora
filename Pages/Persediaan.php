@@ -26,7 +26,7 @@ $queryBarang = mysqli_query($conn, "
     ORDER BY barang.Nama_Barang ASC
 ");
 
-// Mengambil jumlah jenis barang yang stoknya tersedia
+// dipersediaan ini menghitung stock
 $queryJumlahBarang = mysqli_query($conn, "
     SELECT COUNT(*) AS total_barang
     FROM barang
@@ -35,7 +35,7 @@ $queryJumlahBarang = mysqli_query($conn, "
 
 $jumlahBarang = mysqli_fetch_assoc($queryJumlahBarang)['total_barang'];
 
-// Mengambil total stok
+// nampilin stock
 $queryTotalStok = mysqli_query($conn, "
     SELECT COALESCE(SUM(Stock), 0) AS total_stok
     FROM barang
@@ -43,7 +43,7 @@ $queryTotalStok = mysqli_query($conn, "
 
 $totalStok = mysqli_fetch_assoc($queryTotalStok)['total_stok'];
 
-// Mengambil jumlah kategori
+// buat nampilin kategori
 $queryKategori = mysqli_query($conn, "
     SELECT COUNT(*) AS total_kategori FROM kategori_barang
 ");
